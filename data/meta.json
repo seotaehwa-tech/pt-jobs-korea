@@ -1,0 +1,35 @@
+{
+ "lastRun": "2026-12-15T10:17:00+09:00",
+ "note": "채용 공고·카페 글은 화면 확인용 예시(가상)이고, 광주여대 취업공지는 실제 학과 게시판에서 가져온 글입니다.",
+ "sources": [
+  {
+   "name": "고용24",
+   "ok": true,
+   "count": 24,
+   "error": null,
+   "checkedAt": "2026-12-15T10:17:00+09:00"
+  },
+  {
+   "name": "공공기관 API",
+   "ok": true,
+   "count": 6,
+   "error": null,
+   "checkedAt": "2026-12-15T10:17:00+09:00"
+  },
+  {
+   "name": "네이버 카페",
+   "ok": true,
+   "count": 5,
+   "error": null,
+   "checkedAt": "2026-12-15T10:17:00+09:00"
+  },
+  {
+   "name": "학과 게시판",
+   "ok": true,
+   "status": "성공",
+   "count": 20,
+   "error": null,
+   "checkedAt": "2026-12-15T10:49:28+09:00"
+  }
+ ]
+}
