@@ -1,57 +1,6 @@
 {
- "updated": "2026-12-15T10:17:00+09:00",
- "note": "채용 공고·카페 글은 화면 확인용 예시(가상)이고, 광주여대 취업공지는 실제 학과 게시판에서 가져온 글입니다.",
+ "updated": "2026-12-15T11:10:28+09:00",
  "rows": [
-  {
-   "id": "sample-cafe-001",
-   "source": "네이버 카페",
-   "board": "예시 물리치료사 모임 카페",
-   "title": "[광주 북구] 정형외과 물리치료사 구인합니다",
-   "sido": "광주",
-   "date": "2026-12-14",
-   "firstSeen": "2026-12-15T10:17:00+09:00",
-   "url": "https://example.com/sample"
-  },
-  {
-   "id": "sample-cafe-002",
-   "source": "네이버 카페",
-   "board": "예시 재활치료 정보 카페",
-   "title": "[부산] 요양병원 물리치료사 모집",
-   "sido": "부산",
-   "date": "2026-12-13",
-   "firstSeen": "2026-12-15T10:17:00+09:00",
-   "url": "https://example.com/sample"
-  },
-  {
-   "id": "sample-cafe-003",
-   "source": "네이버 카페",
-   "board": "예시 물리치료사 모임 카페",
-   "title": "[경기 성남] 도수치료사 채용 (신입 가능)",
-   "sido": "경기",
-   "date": "2026-12-12",
-   "firstSeen": "2026-12-15T10:17:00+09:00",
-   "url": "https://example.com/sample"
-  },
-  {
-   "id": "sample-cafe-004",
-   "source": "네이버 카페",
-   "board": "예시 재활치료 정보 카페",
-   "title": "[전남 순천] 재활센터 물리치료사 구합니다",
-   "sido": "전남",
-   "date": "2026-12-11",
-   "firstSeen": "2026-12-15T10:17:00+09:00",
-   "url": "https://example.com/sample"
-  },
-  {
-   "id": "sample-cafe-005",
-   "source": "네이버 카페",
-   "board": "예시 물리치료사 모임 카페",
-   "title": "[대전] 한방병원 물리치료사 모집",
-   "sido": "대전",
-   "date": "2026-12-10",
-   "firstSeen": "2026-12-15T10:17:00+09:00",
-   "url": "https://example.com/sample"
-  },
   {
    "id": "kwu-5e1268b4d1e4",
    "source": "학과 게시판",
