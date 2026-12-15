@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-15T20:48:37+09:00",
+ "lastRun": "2026-12-15T22:50:17+09:00",
  "sources": [
   {
    "name": "고용24",
@@ -7,7 +7,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 WORK24_API_KEY 없음",
-   "checkedAt": "2026-12-15T20:48:37+09:00"
+   "checkedAt": "2026-12-15T22:50:17+09:00"
   },
   {
    "name": "공공기관 API",
@@ -15,7 +15,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 DATA_GO_KR_KEY 없음",
-   "checkedAt": "2026-12-15T20:48:37+09:00"
+   "checkedAt": "2026-12-15T22:50:17+09:00"
   },
   {
    "name": "네이버 카페",
@@ -23,7 +23,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 없음",
-   "checkedAt": "2026-12-15T20:48:37+09:00"
+   "checkedAt": "2026-12-15T22:50:17+09:00"
   },
   {
    "name": "학과 게시판",
@@ -31,7 +31,7 @@
    "status": "성공",
    "count": 20,
    "error": null,
-   "checkedAt": "2026-12-15T20:48:37+09:00"
+   "checkedAt": "2026-12-15T22:50:17+09:00"
   }
  ],
  "totals": {
