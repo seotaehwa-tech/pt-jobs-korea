@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from sources import alio, kwu_board, naver_cafe, work24  # noqa: E402
 from sources._common import (  # noqa: E402
-    NotConfigured, has_pt_keyword, norm_corp, now_kst, only_excluded, squash,
+    NotConfigured, has_pt_keyword, norm_corp, now_kst, only_excluded, org_bracket, region_from_org, squash,
 )
 
 # 부르는 순서 = 중복일 때 남기는 우선순위 (CLAUDE.md 4장)
@@ -69,9 +69,22 @@ def dedupe_jobs(rows: list[dict]) -> tuple[list[dict], int]:
 
 
 def _bracket(title: str) -> str:
-    """제목 맨 앞 [기관명] 부분. 예) "[연세대학교 용인세브란스병원] 계약직 …" → "연세대학교용인세브란스병원" """
-    m = re.match(r"\s*[\[【(]([^\]】)]+)[\]】)]", title or "")
-    return norm_corp(m.group(1)) if m else ""
+    """비교용 [기관명] (공백·괄호 제거)."""
+    return norm_corp(org_bracket(title))
+
+
+def fill_region(jobs: list[dict], posts: list[dict], cfg: dict) -> int:
+    """주소·제목으로 지역을 못 찾은 글은 config orgRegions(기관명→시도) 사전으로 채움. 그래도 모르면 null(화면: 지역 미상)."""
+    n = 0
+    for r in posts:
+        if not r.get("sido"):
+            r["sido"] = region_from_org(org_bracket(r["title"]), cfg)
+            n += bool(r["sido"])
+    for r in jobs:
+        if not r.get("sido"):
+            r["sido"] = region_from_org(r.get("corp"), cfg)
+            n += bool(r["sido"])
+    return n
 
 
 def same_post(a: dict, b: dict) -> bool:
@@ -171,6 +184,10 @@ def main(argv=None) -> int:
     if before - len(jobs):
         notes.append(f"물리치료 관련이 아니어서 제외한 공고 {before - len(jobs)}건")
     posts = [r for r in posts if not only_excluded(r["title"], cfg)]
+    filled = fill_region(jobs, posts, cfg)
+    unknown = sum(1 for r in posts if not r.get("sido"))
+    if filled or unknown:
+        notes.append(f"기관명 사전으로 지역 추정 {filled}건, 지역 미상 게시글 {unknown}건")
     jobs, dj = dedupe_jobs(jobs)
     posts, dp = dedupe_posts(posts)
     if dj or dp:

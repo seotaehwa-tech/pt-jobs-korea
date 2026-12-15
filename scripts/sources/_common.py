@@ -257,3 +257,24 @@ def make_post(*, source: str, id_prefix: str, board: str, title: str, url: str, 
         "firstSeen": None,
         "url": (url or "").strip(),
     }
+
+
+# ─────────────────────────────── 기관명 → 지역 사전 ───────────────────────────────
+def org_bracket(title: str | None) -> str:
+    """제목 맨 앞 [기관명]. 예) "[연세대학교 용인세브란스병원] 계약직 …" → "연세대학교 용인세브란스병원" """
+    m = re.match(r"\s*[\[【]([^\]】]+)[\]】]", title or "")
+    return m.group(1).strip() if m else ""
+
+
+def region_from_org(name: str | None, cfg: dict) -> str | None:
+    """config.json orgRegions 사전에서 기관명으로 시도 찾기. 띄어쓰기 무시, 가장 긴 이름이 맞은 것 우선.
+    예) "연세대학교 용인세브란스병원" → '용인세브란스'(경기). 사전에 없으면 None(= 지역 미상)."""
+    target = squash(name)
+    if not target:
+        return None
+    best, best_len = None, 0
+    for key, sido in cfg.get("orgRegions", {}).items():
+        k = squash(key)
+        if k and k in target and len(k) > best_len:
+            best, best_len = sido, len(k)
+    return best

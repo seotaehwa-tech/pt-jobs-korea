@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:10:28+09:00",
+ "updated": "2026-12-15T11:14:29+09:00",
  "rows": [
   {
    "id": "kwu-5e1268b4d1e4",
@@ -16,7 +16,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[가톨릭대학교 성빈센트병원] 휴직대체 계약직 물리치료사 채용공고",
-   "sido": null,
+   "sido": "경기",
    "date": "2026-12-11",
    "firstSeen": "2026-12-15T10:48:55+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179697689648765"
@@ -26,7 +26,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[계명대학교 대구동산병원] 계약직 물리치료 채용공고",
-   "sido": null,
+   "sido": "대구",
    "date": "2026-12-11",
    "firstSeen": "2026-12-15T10:48:55+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179697680892624"
@@ -36,7 +36,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[키움히어로즈] 트레이너 채용",
-   "sido": null,
+   "sido": "서울",
    "date": "2026-12-11",
    "firstSeen": "2026-12-15T10:48:55+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179696011053145"
@@ -46,7 +46,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[삼성라이온즈] 스포츠물리치료사 채용",
-   "sido": null,
+   "sido": "대구",
    "date": "2026-12-11",
    "firstSeen": "2026-12-15T10:48:55+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179695997719241"
@@ -56,7 +56,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[고려대학교안암병원] 인턴사원 모집",
-   "sido": null,
+   "sido": "서울",
    "date": "2026-12-10",
    "firstSeen": "2026-12-15T10:48:55+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179688146049739"
@@ -66,7 +66,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[네이버] 사내 부속의원 계약직 물리치료사 채용공고",
-   "sido": null,
+   "sido": "경기",
    "date": "2026-12-07",
    "firstSeen": "2026-12-15T10:48:55+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179662007128112"
@@ -76,7 +76,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[하남보바스병원] 물리치료사 채용공고",
-   "sido": null,
+   "sido": "경기",
    "date": "2026-11-30",
    "firstSeen": "2026-12-15T10:48:55+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179602806975129"
@@ -86,7 +86,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[호남권역재활병원] 계약직 물리치료사 채용공고",
-   "sido": null,
+   "sido": "광주",
    "date": "2026-11-23",
    "firstSeen": "2026-12-15T10:48:55+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179541089968830"
@@ -96,7 +96,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[부산대학교] 계약직 물리치료사 채용공고",
-   "sido": null,
+   "sido": "부산",
    "date": "2026-11-23",
    "firstSeen": "2026-12-15T10:48:55+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179541056485660"
@@ -116,7 +116,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[삼성서울병원] 계약직 물리치료사 채용공고",
-   "sido": null,
+   "sido": "서울",
    "date": "2026-11-17",
    "firstSeen": "2026-12-15T10:48:59+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179488261478886"
@@ -126,7 +126,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[강동경희대학교병원] 임시직 물리치료사 채용공고",
-   "sido": null,
+   "sido": "서울",
    "date": "2026-11-17",
    "firstSeen": "2026-12-15T10:48:59+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179488250115706"
@@ -136,7 +136,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[연세대학교 신촌 세브란스병원] 계약직 물리치료사 채용공고",
-   "sido": null,
+   "sido": "서울",
    "date": "2026-11-10",
    "firstSeen": "2026-12-15T10:49:28+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179427460970810"
@@ -146,7 +146,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[고려대학교 구로병원] 인턴 물리치료사 채용공고",
-   "sido": null,
+   "sido": "서울",
    "date": "2026-11-10",
    "firstSeen": "2026-12-15T10:48:59+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179427490323740"
@@ -156,7 +156,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[한양대학교병원] (임시직) 재활의학과 물리치료사 채용공고",
-   "sido": null,
+   "sido": "서울",
    "date": "2026-11-02",
    "firstSeen": "2026-12-15T10:48:59+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179360831419063"
@@ -166,7 +166,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[대한적십자사 경인권역재활병원] 기간제 물리치료사 채용공고",
-   "sido": null,
+   "sido": "인천",
    "date": "2026-11-02",
    "firstSeen": "2026-12-15T10:48:59+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179360811819795"
@@ -176,7 +176,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[의정부을지대학교병원] 계약직 물리치료사 채용공고",
-   "sido": null,
+   "sido": "경기",
    "date": "2026-10-27",
    "firstSeen": "2026-12-15T10:48:59+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179307701923008"
@@ -186,7 +186,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[서울대학교병원] 블라인드 직원채용 재활의학과 물리치료사 채용공고",
-   "sido": null,
+   "sido": "서울",
    "date": "2026-10-27",
    "firstSeen": "2026-12-15T10:48:59+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179307675271627"
@@ -196,7 +196,7 @@
    "source": "학과 게시판",
    "board": "광주여대 물리치료학과 취업공지",
    "title": "[연세대학교 용인세브란스병원] 계약직 물리치료사 채용공고",
-   "sido": null,
+   "sido": "경기",
    "date": "2026-10-19",
    "firstSeen": "2026-12-15T10:48:59+09:00",
    "url": "https://pt.kwu.ac.kr/mod/board/view.do?MID=PT_B07040101&DOC_NO=179241342747590"

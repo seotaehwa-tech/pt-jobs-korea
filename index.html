@@ -134,6 +134,7 @@
   .badge.new { background: var(--bad); color: #fff; font-weight: 700; }
   .badge.grad { background: var(--ok-bg); color: var(--ok); font-weight: 650; }
   .badge.check { background: var(--bad-bg); color: var(--bad); }
+  .badge.unk { background: none; border: 1px dashed var(--line); }
   .job-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   .job-foot a, a.go { color: var(--accent); font-weight: 650; text-decoration: none; font-size: 14px; padding: 8px 2px; white-space: nowrap; flex: 0 0 auto; }
   .empty { text-align: center; color: var(--muted); padding: 28px 10px; }
@@ -250,7 +251,7 @@
   <section class="panel" id="tab-kwu" role="tabpanel" hidden>
     <div class="box">
       <h2 id="kwuTitle">광주여대 물리치료학과 취업공지</h2>
-      <p class="hint">학과 홈페이지 취업공지 게시판의 최신 글입니다. <a class="go" id="kwuLink" href="#" target="_blank" rel="noopener noreferrer" hidden>게시판 바로가기 ↗</a></p>
+      <p class="hint">학과 홈페이지 취업공지 게시판의 최신 글입니다. 「채용 공고」 탭의 지역 선택과 관계없이 <b>전체 글</b>을 보여 줍니다. 지역은 제목의 [기관명]으로 추정했습니다. <a class="go" id="kwuLink" href="#" target="_blank" rel="noopener noreferrer" hidden>게시판 바로가기 ↗</a></p>
     </div>
     <div class="list" id="kwuList"></div>
   </section>
@@ -501,7 +502,7 @@
     return `<article class="job">
       <p class="corp">${esc(p.board || p.source)}</p>
       <p class="title">${esc(p.title)}</p>
-      <div class="badges">${isNew(p) ? '<span class="badge new">NEW</span>' : ""}${p.sido ? `<span class="badge">${esc(p.sido)}</span>` : ""}</div>
+      <div class="badges">${isNew(p) ? '<span class="badge new">NEW</span>' : ""}${p.sido ? `<span class="badge">📍 ${esc(p.sido)}</span>` : '<span class="badge unk">지역 미상</span>'}</div>
       <div class="job-foot"><span>${esc(p.source)} · ${esc(p.date || "")}</span>${linkHtml(p.url, "글 보기")}</div>
     </article>`;
   }
