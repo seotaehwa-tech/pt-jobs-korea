@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-16T09:16:52+09:00",
+ "lastRun": "2026-12-16T09:40:27+09:00",
  "sources": [
   {
    "key": "work24",
@@ -8,11 +8,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 WORK24_API_KEY 없음",
-   "checkedAt": "2026-12-16T09:16:52+09:00",
+   "checkedAt": "2026-12-16T09:40:27+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T10:16:52+09:00"
+   "nextRunAt": "2026-12-16T10:40:27+09:00"
   },
   {
    "key": "alio",
@@ -21,11 +21,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 DATA_GO_KR_KEY 없음",
-   "checkedAt": "2026-12-16T09:16:52+09:00",
+   "checkedAt": "2026-12-16T09:40:27+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T15:16:52+09:00"
+   "nextRunAt": "2026-12-16T15:40:27+09:00"
   },
   {
    "key": "gj_public",
@@ -34,11 +34,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 DATA_GO_KR_KEY 없음",
-   "checkedAt": "2026-12-16T09:16:52+09:00",
+   "checkedAt": "2026-12-16T09:40:27+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T15:16:52+09:00"
+   "nextRunAt": "2026-12-16T15:40:27+09:00"
   },
   {
    "key": "cleaneye",
@@ -47,7 +47,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: config 에서 꺼 둠 (enabled=false)",
-   "checkedAt": "2026-12-16T09:16:52+09:00",
+   "checkedAt": "2026-12-16T09:40:27+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
@@ -60,11 +60,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: hospitalBoards 의 listUrl(공식 채용 게시판 주소) 확인 필요",
-   "checkedAt": "2026-12-16T09:16:52+09:00",
+   "checkedAt": "2026-12-16T09:40:27+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T15:16:52+09:00"
+   "nextRunAt": "2026-12-16T15:40:27+09:00"
   },
   {
    "key": "kwu_board",
@@ -73,11 +73,11 @@
    "status": "성공",
    "count": 20,
    "error": null,
-   "checkedAt": "2026-12-16T09:16:52+09:00",
+   "checkedAt": "2026-12-16T09:40:27+09:00",
    "window": "90d",
    "everyHours": 1,
-   "lastSuccessAt": "2026-12-16T09:16:52+09:00",
-   "nextRunAt": "2026-12-16T10:16:52+09:00"
+   "lastSuccessAt": "2026-12-16T09:40:27+09:00",
+   "nextRunAt": "2026-12-16T10:40:27+09:00"
   },
   {
    "key": "naver_cafe",
@@ -86,11 +86,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 없음",
-   "checkedAt": "2026-12-16T09:16:52+09:00",
+   "checkedAt": "2026-12-16T09:40:27+09:00",
    "window": "posts",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T10:16:52+09:00"
+   "nextRunAt": "2026-12-16T10:40:27+09:00"
   }
  ],
  "totals": {
