@@ -12,21 +12,27 @@
 """
 from __future__ import annotations
 
+import re
 import time
 
 from ._common import NotConfigured, has_pt_keyword, short_hash
-from .kwu_board import _get, check_robots, parse_board_html, set_query, to_job
+from .kwu_board import DATE_RE, _get, check_robots, parse_board_html, set_query, to_job
 
 NAME = "병원 채용 사이트"
 MIXED_WORDS = ("보건직", "의료기사", "보건의료직", "의료기술직")
 # 채용 '결과' 안내 글은 공고가 아니므로 버린다
-RESULT_WORDS = ("합격자", "결과 발표", "결과발표", "서류전형 결과", "면접전형 안내", "후보자 등록", "채용 취소", "결과 안내")
+RESULT_WORDS = ("합격자", "결과 발표", "결과발표", "서류전형 결과", "면접전형 안내", "후보자 등록", "채용 취소", "결과 안내",
+                "전형 발표", "일정 공고", "일정공고", "시험 안내", "면접 안내", "부정행위")
 # '보건직(방사선사)'처럼 다른 직종만 적힌 통합 공고는 물리치료사 모집이 아님
 OTHER_JOBS = ("방사선사", "임상병리사", "작업치료사", "치과위생사", "간호", "약사", "영양사", "의무기록", "응급구조사",
               "언어재활사", "언어치료사")
 
 
-def keep_title(title: str, cfg: dict) -> tuple[bool, bool]:
+# keepGeneral=true 병원: 직종이 안 적힌 '직원 채용 공고'(통합 공고)도 '확인 필요'로 남김. 단 아래 직군은 제외
+GENERAL_EXCLUDE = ("기술직", "시설", "행정", "사무", "전산", "인턴", "전공의", "레지던트", "전임의", "교수", "의사")
+
+
+def keep_title(title: str, cfg: dict, keep_general: bool = False) -> tuple[bool, bool]:
     """(남길지, 확인 필요인지)."""
     if any(w in title for w in RESULT_WORDS):
         return False, False
@@ -34,7 +40,17 @@ def keep_title(title: str, cfg: dict) -> tuple[bool, bool]:
         return True, False
     if any(w in title for w in MIXED_WORDS) and not any(w in title for w in OTHER_JOBS):
         return True, True
+    if keep_general and "직원" in title and "채용" in title and not any(w in title for w in GENERAL_EXCLUDE + OTHER_JOBS):
+        return True, True
     return False, False
+
+
+def row_period(row: str, title: str) -> tuple[str | None, bool | None]:
+    """목록 한 줄의 '시작일 ~ 마감일'에서 마감일, 줄에 '마감'·'접수마감'이 있으면 마감으로 본다(제목 글자는 빼고)."""
+    rest = row.replace(title, " ")
+    m = re.search(DATE_RE.pattern + r"[^~\d]{0,20}~\s*" + DATE_RE.pattern, rest)
+    end = m.group(2) if m else None
+    return end, (True if "마감" in rest else None)
 
 
 def board_pages(b: dict) -> list[str]:
@@ -65,7 +81,7 @@ def fetch(cfg: dict) -> dict:
                 res.raise_for_status()
                 if not res.encoding or res.encoding.lower() == "iso-8859-1":
                     res.encoding = res.apparent_encoding or "utf-8"
-                got = parse_board_html(res.text, url)
+                got = parse_board_html(res.text, url, with_row=True)
                 if not got:
                     if k == 0:
                         raise ValueError("글 목록을 찾지 못함 (JS 화면·로그인 필요 가능)")
@@ -74,13 +90,15 @@ def fetch(cfg: dict) -> dict:
         except Exception as e:  # 병원 하나가 실패해도 계속
             FAILED.append(f"{b['name']}: {type(e).__name__}: {e}"[:160])
             continue
-        for title, link, dtext in items:
-            keep, _check = keep_title(title, cfg)
+        for title, link, dtext, row in items:
+            keep, _check = keep_title(title, cfg, bool(b.get("keepGeneral")))
             if not keep:
                 continue
             t = title if title.lstrip().startswith("[") else f"[{b['name']}] {title}"
+            end, closed = row_period(row, title)
             jobs.append(to_job(cfg, t, link or url, dtext, source=NAME,
-                               id_prefix=f"hosp-{short_hash(b['name'])[:6]}", window="90d", sido=b.get("sido")))
+                               id_prefix=f"hosp-{short_hash(b['name'])[:6]}", window="90d", sido=b.get("sido"),
+                               deadline=end, closed=closed))
     if not jobs and FAILED:
         raise RuntimeError(f"모든 병원 실패 ({len(FAILED)}곳): " + " / ".join(FAILED[:3]))
     return {"jobs": jobs, "posts": []}

@@ -130,7 +130,8 @@ class _BoardParser(HTMLParser):
             self._a["text"].append(data)
 
 
-def parse_board_html(text: str, base_url: str) -> list[tuple[str, str, str]]:
+def parse_board_html(text: str, base_url: str, with_row: bool = False) -> list[tuple]:
+    """(제목, 링크, 날짜) 목록. with_row=True 면 줄 전체 글자도 붙여 (제목, 링크, 날짜, 줄 글자)."""
     p = _BoardParser()
     p.feed(text)
     out, seen = [], set()
@@ -151,7 +152,7 @@ def parse_board_html(text: str, base_url: str) -> list[tuple[str, str, str]]:
         if key in seen:
             continue
         seen.add(key)
-        out.append((title, url, m.group(1)))
+        out.append((title, url, m.group(1), row["text"]) if with_row else (title, url, m.group(1)))
     return out
 
 
@@ -192,7 +193,8 @@ def fetch(cfg: dict) -> dict:
 
 
 def to_job(cfg: dict, title: str, link: str, dtext: str, *, source: str = NAME, id_prefix: str = "kwu",
-           window: str = "90d", sido: str | None = None) -> dict:
+           window: str = "90d", sido: str | None = None, deadline: str | None = None,
+           closed: bool | None = None) -> dict:
     """게시판 글 한 줄 → 공고 한 건. 병원 채용 게시판(hospital_boards)도 같이 쓴다."""
     full = clean_title(title)
     corp = org_bracket(full)
@@ -200,6 +202,7 @@ def to_job(cfg: dict, title: str, link: str, dtext: str, *, source: str = NAME, 
     m = DEADLINE_RE.search(full)
     tags = [] if has_pt_keyword(full, cfg) else ["확인 필요"]
     return make_job(source=source, rid=f"{id_prefix}-{short_hash(link or '', full)}", corp=corp, title=rest or full,
-                    address="", cfg=cfg, reg=dtext, deadline=m.group(1) if m else "", url=link, extra_tags=tags,
+                    address="", cfg=cfg, reg=dtext, deadline=deadline or (m.group(1) if m else ""), url=link,
+                    extra_tags=tags,
                     window=window, sido=sido or region_from_org(corp, cfg), deadline_default="확인 필요",
-                    closed="마감" in re.sub(r"마감\s*[:~]?\s*\d.*", "", full))
+                    closed=closed if closed is not None else "마감" in re.sub(r"마감\s*[:~]?\s*\d.*", "", full))

@@ -158,6 +158,22 @@ class HospitalBoardTest(unittest.TestCase):
         self.assertEqual(k("[OO병원] 보건직 직원 채용 공고", CFG), (True, True))
         self.assertEqual(k("[광주보훈병원] 업무지원직(급식_취사원) 직원 채용", CFG), (False, False))
 
+    def test_keep_general(self):
+        k = hospital_boards.keep_title
+        t = "서울대학교병원 블라인드 직원채용 (대체근로자) 공고 (장애인 특별우대)"
+        self.assertEqual(k(t, CFG), (False, False))
+        self.assertEqual(k(t, CFG, True), (True, True))
+        self.assertEqual(k("2026년도 기술직 경력 직원 채용 공고", CFG, True), (False, False))
+        self.assertEqual(k("하반기 직원 채용 1차 서류전형 합격자 발표", CFG, True), (False, False))
+
+    def test_row_period(self):
+        rp = hospital_boards.row_period
+        self.assertEqual(rp("1622 임상교수요원 공개채용 모집기간 : 2026-12-16 ~ 2026-12-30 진행상황 : 공고", "임상교수요원 공개채용"),
+                         ("2026-12-30", None))
+        self.assertEqual(rp("1620 필기시험 안내 모집기간 : 2026-12-13 ~ 2026-12-13 진행상황 : 마감", "필기시험 안내"),
+                         ("2026-12-13", True))
+        self.assertEqual(rp("1851 제목 [광주보훈병원] 채용 공고 등록일 2026.12.15", "[광주보훈병원] 채용 공고"), (None, None))
+
     def test_pages(self):
         b = {"listUrl": "https://x.or.kr/l.do?mi=1&bbsId=2", "pages": 3, "pageParam": "currPage"}
         self.assertEqual(hospital_boards.board_pages(b),
