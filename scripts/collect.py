@@ -22,14 +22,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from datetime import datetime, timedelta  # noqa: E402
 
-from sources import alio, cleaneye, gj_public, hospital_boards, kwu_board, naver_cafe, work24  # noqa: E402
+from sources import (  # noqa: E402
+    alio, cleaneye, gj_public, hospital_boards, incruit, kwu_board, naver_cafe, saramin, work24,
+)
 from sources._common import (  # noqa: E402
     NotConfigured, has_pt_keyword, norm_corp, now_kst, only_excluded, org_bracket, region_from_org, region_group,
     squash,
 )
 
 # 부르는 순서 = 중복일 때 남기는 우선순위 (CLAUDE.md v2 4장)
-MODULES = [("work24", work24), ("alio", alio), ("gj_public", gj_public), ("cleaneye", cleaneye),
+MODULES = [("work24", work24), ("saramin", saramin), ("incruit", incruit), ("alio", alio), ("gj_public", gj_public), ("cleaneye", cleaneye),
            ("hospital_boards", hospital_boards), ("kwu_board", kwu_board), ("naver_cafe", naver_cafe)]
 KWU = kwu_board.NAME
 WINDOW_DAYS = 90
