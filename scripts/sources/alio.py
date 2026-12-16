@@ -23,7 +23,7 @@ import re
 import time
 from datetime import timedelta
 
-from ._common import USER_AGENT, NotConfigured, has_pt_keyword, make_job, today_kst
+from ._common import data_go_kr_key, USER_AGENT, NotConfigured, has_pt_keyword, make_job, today_kst
 
 NAME = "잡알리오"
 SPEC: dict = {"url": "https://apis.data.go.kr/1051000/recruitment/list"}
@@ -70,7 +70,7 @@ def _request(params: dict) -> dict:
     res = requests.get(SPEC["url"], params=params, headers={"User-Agent": USER_AGENT}, timeout=30)
     if res.status_code >= 400:
         # 오류 글에 요청 주소(인증키 포함)를 넣지 않는다 — meta.json 은 공개 파일
-        hint = " (인증키 값이 틀렸거나 활용신청 승인 전)" if res.status_code in (401, 403) else ""
+        hint = data_go_kr_key()[1] if res.status_code in (401, 403) else ""
         raise RuntimeError(f"HTTP {res.status_code}{hint}")
     try:
         data = res.json()
@@ -86,7 +86,7 @@ def _request(params: dict) -> dict:
 
 
 def fetch(cfg: dict) -> dict:
-    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    key = data_go_kr_key()[0]
     if not key:
         raise NotConfigured("미설정: 인증키 DATA_GO_KR_KEY 없음")
     today = today_kst()

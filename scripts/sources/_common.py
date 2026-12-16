@@ -367,3 +367,25 @@ def region_from_org(name: str | None, cfg: dict) -> str | None:
         if k and k in target and len(k) > best_len:
             best, best_len = sido, len(k)
     return best
+
+
+def data_go_kr_key() -> tuple[str, str]:
+    """공공데이터포털 인증키와, 403 이 났을 때 붙일 쉬운 설명.
+
+    Encoding 키(%2B 등이 섞인 값)를 넣었으면 Decoding 형태로 바꿔 쓴다(requests 가 다시 인코딩하므로).
+    설명에는 키 값을 넣지 않는다 — meta.json 은 공개 파일.
+    """
+    import os
+    from urllib.parse import unquote
+
+    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if "%" in key:
+        key = unquote(key)
+    if not key:
+        return "", ""
+    if not key.isascii() or " " in key:
+        hint = " (등록된 값에 한글·띄어쓰기가 있음 — 영문·숫자로 된 인증키 값만 넣어야 함)"
+    else:
+        hint = " (키 형식은 정상 — 활용신청 승인·반영 대기 중이거나 다른 서비스의 키)"
+    return key, hint
+

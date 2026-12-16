@@ -136,5 +136,18 @@ class NaverCafeTest(unittest.TestCase):
         self.assertNotIn("sec", str(cm.exception).replace("Secret", ""))
 
 
+class KeyHintTest(unittest.TestCase):
+    def test_hints(self):
+        from sources._common import data_go_kr_key
+        with mock.patch.dict(os.environ, {"DATA_GO_KR_KEY": "공공데이터포털 마이페이지 → 활용"}):
+            k, h = data_go_kr_key()
+            self.assertIn("한글", h)
+            self.assertNotIn("마이페이지", h)
+        with mock.patch.dict(os.environ, {"DATA_GO_KR_KEY": "abc%2Bdef%3D%3D"}):
+            k, h = data_go_kr_key()
+            self.assertEqual(k, "abc+def==")      # Encoding 키 → Decoding 키
+            self.assertIn("정상", h)
+
+
 if __name__ == "__main__":
     unittest.main()
