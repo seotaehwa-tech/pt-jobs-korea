@@ -434,54 +434,54 @@
       "sido": "광주",
       "listUrl": "",
       "parser": "generic",
-      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
-      "candidateUrl": "https://cnuh.recruiter.co.kr",
-      "candidateNote": "채용 시스템(병원 공고문에 안내). 잡알리오에도 게시"
+      "status": "점검 완료 — 교수님 확인 전 (2026-12-16)",
+      "candidateUrl": "https://cnuh.recruiter.co.kr/app/jobnotice/list",
+      "candidateNote": "2026-12-16 점검: robots 허용(/app/jobnotice/), 로그인 불필요, 목록이 자바스크립트로만 그려짐 → 자동 수집 불가. 잡알리오로 수집 + 링크"
     },
     {
       "name": "화순전남대학교병원",
       "sido": "전남",
       "listUrl": "",
       "parser": "generic",
-      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
-      "candidateUrl": "https://cnuh.recruiter.co.kr",
-      "candidateNote": "전남대병원 채용 시스템으로 통합 접수(공고문). 잡알리오에도 게시"
+      "status": "점검 완료 — 교수님 확인 전 (2026-12-16)",
+      "candidateUrl": "https://cnuh.recruiter.co.kr/app/jobnotice/list",
+      "candidateNote": "2026-12-16 점검: 전남대병원 채용 시스템의 '화순전남대학교병원' 탭. 자바스크립트 전용 → 잡알리오 + 링크"
     },
     {
       "name": "빛고을전남대학교병원",
       "sido": "광주",
       "listUrl": "",
       "parser": "generic",
-      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
-      "candidateUrl": "https://cnuh.recruiter.co.kr",
-      "candidateNote": "전남대병원 채용 시스템으로 통합 접수 추정. 잡알리오에도 게시"
+      "status": "점검 완료 — 교수님 확인 전 (2026-12-16)",
+      "candidateUrl": "https://cnuh.recruiter.co.kr/app/jobnotice/list",
+      "candidateNote": "2026-12-16 점검: 전남대병원 채용 시스템의 '빛고을전남대학교병원' 탭(통합 확인). 자바스크립트 전용 → 잡알리오 + 링크"
     },
     {
       "name": "조선대학교병원",
       "sido": "광주",
       "listUrl": "",
       "parser": "generic",
-      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
-      "candidateUrl": "https://csuh.recruiter.co.kr",
-      "candidateNote": "채용 시스템(구인 사이트 게시글의 공고 링크로 확인 — 공식 출처 재확인 필요)"
+      "status": "점검 완료 — 교수님 확인 전 (2026-12-16)",
+      "candidateUrl": "https://csuh.recruiter.co.kr/app/jobnotice/list",
+      "candidateNote": "2026-12-16 점검: robots 허용(/app/jobnotice/), 로그인 불필요, 자바스크립트 전용 → 자동 수집 불가. 사립이라 잡알리오에도 없음 → 링크만"
     },
     {
       "name": "광주기독병원",
       "sido": "광주",
       "listUrl": "",
       "parser": "generic",
-      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "status": "점검 완료 — 교수님 확인 전 (2026-12-16)",
       "candidateUrl": "https://www.kch.or.kr",
-      "candidateNote": "홈페이지 열린공간 > 공지사항 게시판에 채용 공고 게시(목록 주소는 직접 확인 필요)"
+      "candidateNote": "2026-12-16 점검: 이 작업 환경에서 접속 시간 초과(https·http 모두) → 판정 못 함. 교수님 PC에서 공지사항 목록 주소 확인 필요"
     },
     {
       "name": "광주보훈병원",
       "sido": "광주",
       "listUrl": "",
-      "parser": "generic",
-      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
-      "candidateUrl": "",
-      "candidateNote": "한국보훈복지의료공단 채용(병원별 홈페이지 bohun.or.kr 하위). 잡알리오에도 게시 — 주소 직접 확인 필요"
+      "parser": "table",
+      "status": "점검 완료 — 교수님 확인 전 (2026-12-16)",
+      "candidateUrl": "https://www.bohun.or.kr/gwangju/na/ntt/selectNttList.do?mi=32890&bbsId=1158",
+      "candidateNote": "2026-12-16 점검: robots 허용, 로그인 불필요, 일반 HTML 표(10건/쪽) → 자동 수집 가능. 글 링크는 자바스크립트라 목록 주소로 연결"
     },
     {
       "name": "호남권역재활병원",
@@ -490,7 +490,7 @@
       "parser": "generic",
       "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
       "candidateUrl": "",
-      "candidateNote": "검색으로 공식 채용 게시판을 찾지 못함 — 병원에 문의 필요"
+      "candidateNote": "2026-12-16: 공식 홈페이지를 찾지 못함 → 교수님 확인 필요"
     },
     {
       "name": "국립재활원",
