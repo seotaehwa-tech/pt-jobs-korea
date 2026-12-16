@@ -11,7 +11,12 @@ import re
 from datetime import date, datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
-ORG_TYPES = ["대학·종합병원", "재활·요양병원", "정형외과·의원", "한방", "보건소·공공", "통합돌봄", "스포츠·센터"]
+# v2 기관 유형 7종 (CLAUDE.md 2-2, 이 순서로 판정 — 먼저 걸리는 것으로 확정)
+ORG_TYPES = ["대학병원급", "공공기관", "3차·종합병원급", "요양·복지시설", "병원급", "의원급", "기타(센터·기업)"]
+ETC = "기타(센터·기업)"
+REGION_GROUPS = {"수도권": ["서울", "경기", "인천"], "충청권": ["대전", "세종", "충북", "충남"],
+                 "호남제주권": ["광주", "전북", "전남", "제주"], "영남강원권": ["부산", "대구", "울산", "경북", "경남", "강원"]}
+FIELDS = ["신경계", "노인·요양재활", "근골격계(도수)", "일반·기타"]
 # HTTP 머리글은 영문만 가능 → 사이트 이름을 영문으로 밝힘
 USER_AGENT = "pt-jobs-korea/1.0 (Nationwide physical therapist job board; Kwangju Women's University PT dept.)"
 
@@ -105,20 +110,74 @@ def parse_region(text: str | None, cfg: dict) -> tuple[str | None, str]:
     return None, ""
 
 
-# ─────────────────────────────── 분류 ───────────────────────────────
-def classify_org(corp: str, title: str, cfg: dict) -> str:
-    """기관명(없으면 제목)에서 '가장 긴 키워드'가 맞은 유형. 예) 튼튼한의원 → 한방 ('한의원' > '의원')."""
+# ─────────────────────────────── 분류 (v2, CLAUDE.md 2장) ───────────────────────────────
+def _hit(text: str, words) -> bool:
+    t = squash(text)
+    return any(squash(w) and squash(w) in t for w in words or [])
+
+
+def region_group(sido: str | None, cfg: dict) -> str | None:
+    """시도 → 권역 4개. 시도를 모르면 None."""
+    for g, members in (cfg.get("regionGroups") or REGION_GROUPS).items():
+        if sido in members:
+            return g
+    return None
+
+
+def _org_type_of(name: str, cfg: dict, source: str = "") -> str:
     kw = cfg.get("orgTypeKeywords", {})
-    for target in (squash(corp), squash(corp + title)):
-        best, best_len = "", 0
-        for t in ORG_TYPES:
-            for k in kw.get(t, []):
-                k = squash(k)
-                if k and k in target and len(k) > best_len:
-                    best, best_len = t, len(k)
-        if best:
-            return best
-    return ""
+    n = squash(name)
+    if n:
+        univ = _hit(n, kw.get("대학병원급")) or _hit(n, cfg.get("universityHospitals"))
+        if univ and not _hit(n, kw.get("대학병원급_제외")):
+            return "대학병원급"
+    if source in cfg.get("publicSources", []) or (n and _hit(n, kw.get("공공기관"))):
+        return "공공기관"
+    if not n:
+        return ETC
+    if _hit(n, kw.get("3차·종합병원급")) or _hit(n, cfg.get("generalHospitals")):
+        return "3차·종합병원급"
+    for t in ("요양·복지시설", "병원급", "의원급"):
+        if _hit(n, kw.get(t)):
+            return t
+    return ETC
+
+
+def classify_org(corp: str, title: str, cfg: dict, source: str = "") -> str:
+    """기관명으로 7종 판정. 기관명으로 '기타'가 나오면 제목으로 한 번 더 본다."""
+    t = _org_type_of(corp, cfg, source)
+    if t == ETC and title:
+        t2 = _org_type_of(title, cfg, source)
+        if t2 != ETC:
+            return t2
+    return t
+
+
+def hospital_sub(org_type: str, corp: str, title: str, cfg: dict) -> str | None:
+    """병원급만: 요양병원 → 한방병원 → 회복기 재활 → 수술 전문(관절·척추) → 일반 병원."""
+    if org_type != "병원급":
+        return None
+    kw = cfg.get("hospitalSubKeywords", {})
+    order = cfg.get("hospitalSubOrder") or ["요양병원", "한방병원", "회복기 재활 전문병원", "수술 전문병원(관절·척추)", "일반 병원"]
+    name = corp or title
+    for sub in order:
+        if _hit(name, kw.get(sub)):
+            return sub
+    return order[-1]
+
+
+def classify_field(org_type: str, sub: str | None, corp: str, title: str, cfg: dict) -> str:
+    """분야 4종: 신경계 / 노인·요양재활 / 근골격계(도수) / 일반·기타."""
+    kw = cfg.get("fieldKeywords", {})
+    text = f"{corp} {title}"
+    if _hit(text, kw.get("신경계")) or sub == "회복기 재활 전문병원" or (org_type == "병원급" and _hit(corp, ["재활의학과"])):
+        return "신경계"
+    if _hit(text, kw.get("노인·요양재활")) or sub == "요양병원" or org_type == "요양·복지시설":
+        return "노인·요양재활"
+    if (_hit(text, kw.get("근골격계(도수)")) or sub in ("한방병원", "수술 전문병원(관절·척추)")
+            or (org_type == "의원급" and _hit(corp, ["재활의학과"]))):
+        return "근골격계(도수)"
+    return "일반·기타"
 
 
 def classify_career(text: str, cfg: dict) -> str:
@@ -152,33 +211,53 @@ def has_job_word(text: str, cfg: dict) -> bool:
 
 
 # ─────────────────────────────── 급여·날짜 ───────────────────────────────
-def parse_pay(text: str | None) -> tuple[int | None, str]:
-    """급여 글자 → (월급 원 단위 또는 None, 화면 표시 글자). 연봉은 ÷12, 시급·일급·건당은 None."""
-    raw = (text or "").strip()
-    if not raw:
-        return None, "급여 미기재"
-    t = squash(raw).replace(",", "")
-    if any(k in t for k in ("시급", "일급", "건당", "시간당", "일당")):
-        return None, raw
-    m = re.search(r"(\d+(?:\.\d+)?)(억|만원|만|천원|원)?", t)
+_UNIT_WORDS = ("시급", "일급", "일당", "건당", "시간당", "회당", "방문당")
+
+
+def _amount_manwon(t: str) -> float | None:
+    """글자 속 첫 금액을 '만원' 단위로. 예) 280만 → 280, 3,600만원 → 3600, 3000000원 → 300, 0.4억 → 4000."""
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(억|만원|만|천원|원)?", t)
     if not m:
-        return None, raw
+        return None
     num, unit = float(m.group(1)), m.group(2) or ""
     if unit == "억":
-        won = num * 100_000_000
-    elif unit in ("만원", "만"):
-        won = num * 10_000
-    elif unit == "천원":
-        won = num * 1_000
-    elif unit == "원" or num >= 100_000:
-        won = num
+        return num * 10_000
+    if unit in ("만원", "만"):
+        return num
+    if unit == "천원":
+        return num / 10
+    if unit == "원" or num >= 100_000:
+        return num / 10_000
+    return num  # 단위 없는 280 → 280만원으로 봄
+
+
+def pay_info(text: str | None) -> dict:
+    """급여 글자 → payKind(annual/monthly/unit/none), payAnnual, payMonthly, payText (CLAUDE.md 2-5).
+    1,000만원 이상 = 연봉, 100~999만원 = 월급(×12), 시급·일당·건당 또는 100만원 미만 = unit, 없으면 none."""
+    raw = (text or "").strip()
+    out = {"payKind": "none", "payAnnual": None, "payMonthly": None, "payText": raw or "급여 미기재"}
+    t = squash(raw).replace(",", "")
+    if not t:
+        return out
+    v = _amount_manwon(t)
+    if any(w in t for w in _UNIT_WORDS):
+        out["payKind"] = "unit"
+        return out
+    if v is None or v <= 0:
+        return out
+    if v >= 1000:
+        out.update(payKind="annual", payAnnual=int(round(v * 10_000)))
+    elif v >= 100:
+        out.update(payKind="monthly", payMonthly=int(round(v * 10_000)), payAnnual=int(round(v * 10_000 * 12)))
     else:
-        won = num * 10_000  # 단위 없는 260 → 260만원
-    annual = "연봉" in t or t.startswith("연") or "/년" in t or (won >= 15_000_000 and "월" not in t)
-    monthly = won / 12 if annual else won
-    if not 500_000 <= monthly <= 30_000_000:
-        return None, raw
-    return int(round(monthly, -3)), raw
+        out["payKind"] = "unit"
+    return out
+
+
+def parse_pay(text: str | None) -> tuple[int | None, str]:
+    """(v1 호환) 월급 원 단위 또는 None, 표시 글자."""
+    p = pay_info(text)
+    return p["payMonthly"], p["payText"]
 
 
 def parse_date(text: str | None, today: date | None = None, *, default: str = "상시") -> str:
@@ -208,12 +287,15 @@ def parse_date(text: str | None, today: date | None = None, *, default: str = "�
 # ─────────────────────────────── 행 만들기 ───────────────────────────────
 def make_job(*, source: str, rid: str, corp: str, title: str, address: str, cfg: dict,
              career_text: str = "", employ_type: str = "", pay_text: str = "", reg: str = "",
-             deadline: str = "", url: str = "", extra_text: str = "", extra_tags: list[str] | None = None) -> dict:
-    """채용 공고형 한 건 (CLAUDE.md 3-1). firstSeen 은 collect.py 가 채운다."""
+             deadline: str = "", url: str = "", extra_text: str = "", extra_tags: list[str] | None = None,
+             window: str = "current", sido: str | None = None, deadline_default: str = "상시",
+             closed: bool = False) -> dict:
+    """채용 공고형 한 건 (CLAUDE.md 3-1, v2 필드 포함). firstSeen 은 collect.py 가 채운다."""
     today = today_kst()
-    sido, sigungu = parse_region(address, cfg)
-    pay, pay_label = parse_pay(pay_text)
-    dl = parse_date(deadline, today)
+    p_sido, sigungu = parse_region(address, cfg)
+    sido = sido or p_sido
+    pay = pay_info(pay_text)
+    dl = parse_date(deadline, today, default=deadline_default)
     full = " ".join([title, career_text, employ_type, pay_text, extra_text])
     career = classify_career(full, cfg)
     if not employ_type:
@@ -222,22 +304,29 @@ def make_job(*, source: str, rid: str, corp: str, title: str, address: str, cfg:
     for t in extra_tags or []:
         if t not in tags:
             tags.append(t)
+    corp = (corp or "").strip()
+    org = classify_org(corp, title, cfg, source)
+    sub = hospital_sub(org, corp, title, cfg)
+    is_date = bool(re.match(r"\d{4}-\d{2}-\d{2}$", dl))
     return {
         "id": rid,
         "source": source,
-        "corp": (corp or "").strip(),
+        "corp": corp,
         "title": clean_title(title)[:80],
         "sido": sido,
         "sigungu": sigungu,
-        "orgType": classify_org(corp, title, cfg),
+        "regionGroup": region_group(sido, cfg),
+        "orgType": org,
+        "hospitalSub": sub,
+        "field": classify_field(org, sub, corp, title, cfg),
         "career": career,
         "employType": employ_type,
-        "payMonthly": pay,
-        "payText": pay_label,
+        **pay,
         "tags": tags,
         "reg": parse_date(reg, today, default=today.isoformat()),
         "deadline": dl,
-        "status": "마감" if dl != "상시" and dl < today.isoformat() else "모집중",
+        "status": "마감" if closed or (is_date and dl < today.isoformat()) else "모집중",
+        "window": window,
         "firstSeen": None,
         "url": (url or "").strip(),
     }

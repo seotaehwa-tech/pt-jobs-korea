@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전국 물리치료사 구인 현황</title>
-<meta name="claude:search" content="전국 17개 시도의 물리치료사 구인 공고를 1시간마다 자동으로 모아 보여 주는 모바일 채용 게시판입니다. 시도 버튼과 시군구·기관 유형 막대로 공고를 거르고, 신입가능·급여 공개·NEW 조건과 검색어로 찾으며, 카페 구인 글과 학과 취업공지, 출처별 수집 상태도 봅니다. 남색 머리띠와 흰 카드로 된 취업 정보 대시보드입니다.">
-<meta name="description" content="전국 17개 시도 물리치료사 구인 공고를 1시간마다 자동으로 모아 보여 줍니다.">
+<meta name="claude:search" content="전국 물리치료사 구인 공고를 1시간마다 자동으로 모아 보여 주는 모바일 대시보드입니다. 기관 유형과 권역을 교차한 히트맵, 병원 세부 유형표, 분야별 막대, 대학병원·종합병원·공공기관 최근 90일 공고, 광주여대 물리치료학과 취업공지, 필터와 급여 정렬이 되는 전체 공고 표, 카페 구인 글, 직접 확인할 병원 링크, 출처별 수집 상태를 차례로 보여 줍니다. 남색 머리띠와 흰 카드, 파란 농도 히트맵으로 된 취업 정보 화면입니다.">
+<meta name="description" content="전국 물리치료사 구인 공고를 기관 유형·권역별로 1시간마다 자동으로 모아 보여 줍니다.">
 <meta name="theme-color" content="#1f2f5c">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
@@ -36,144 +36,185 @@
     --muted: light-dark(#5f6676, #a2a8b6);
     --line: light-dark(#e2e5ec, #2e323d);
     --accent: light-dark(#2f6fd6, #7fa8f0);
-    --bar: light-dark(#6f8fd0, #5f7fc4);
+    --bar: light-dark(#2370cd, #338ced);
     --bar-bg: light-dark(#edf0f6, #262a35);
     --ok: light-dark(#157f4a, #6fd39c);
     --ok-bg: light-dark(#e3f4ea, #1d3328);
     --bad: light-dark(#c0331b, #ff8f75);
     --bad-bg: light-dark(#fdeae2, #3a2520);
     --chip: light-dark(#f0f2f6, #262a35);
+    /* 기관 유형 색 (범주형, 고정 순서) */
+    --t1: light-dark(#257de0, #338ced); --t2: light-dark(#f47230, #e76624); --t3: light-dark(#00b894, #00a888);
+    --t4: light-dark(#f2a600, #d28e05); --t5: light-dark(#ee7fac, #e24d8b); --t6: light-dark(#008a17, #0aac23);
+    --t7: light-dark(#6a4ce2, #9887ef);
+    /* 히트맵 농도 (파랑 한 가지, 연함→진함) */
+    --h0: light-dark(#f3f5f9, #1f232c);
+    --h1: light-dark(#cce3fd, #16304f); --h2: light-dark(#9dc8f7, #0f4a96); --h3: light-dark(#6aabf1, #1b64be);
+    --h4: light-dark(#2370cd, #338ced); --h5: light-dark(#0f4a96, #84b9f3);
     --radius: 12px;
   }
-  :root[data-theme=light] { color-scheme: light; }
-  :root[data-theme=dark] { color-scheme: dark; }
   * { box-sizing: border-box; min-width: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 58px; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0; background: var(--bg); color: var(--text); overflow-x: clip;
     font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   }
   button, select, input { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 0 14px 40px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 14px 40px; }
 
-  header.top { background: var(--head); color: #fff; padding: 18px 14px 16px; }
-  header.top .inner { max-width: 820px; margin: 0 auto; }
+  header.top { background: var(--head); color: #fff; padding: 18px 14px 14px; }
+  header.top .inner { max-width: 980px; margin: 0 auto; }
   .op { font-size: 13px; opacity: .85; margin: 0; }
   h1 { font-size: 22px; margin: 2px 0 2px; letter-spacing: -0.3px; }
   .updated { font-size: 13px; opacity: .9; margin: 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #6fd39c; display: inline-block; }
   .dot.stale { background: #ffb36b; }
-  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
   @media (max-width: 480px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .kpi { background: rgba(255,255,255,.12); border-radius: 10px; padding: 9px 8px; text-align: center; }
-  .kpi b { display: block; font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .kpi { background: rgba(255,255,255,.12); border-radius: 10px; padding: 8px; text-align: center; }
+  .kpi b { display: block; font-size: 21px; line-height: 1.2; font-variant-numeric: tabular-nums; }
   .kpi span { font-size: 12.5px; opacity: .9; }
-  .kpi b.prepnum { font-size: 17px; line-height: 1.6; opacity: .85; }
-
-  nav.tabs {
-    position: sticky; top: 0; z-index: 5; background: var(--bg);
-    display: flex; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none;
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .lg {
+    display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08);
+    color: #fff; border-radius: 999px; padding: 5px 11px; font-size: 13px; cursor: pointer; min-height: 34px;
   }
-  nav.tabs button {
-    flex: 1 0 auto; border: 1px solid var(--line); background: var(--card);
-    border-radius: 999px; padding: 9px 12px; font-size: 14px; cursor: pointer; white-space: nowrap; min-height: 40px;
+  .lg[aria-pressed="true"] { background: #fff; color: #1f2f5c; font-weight: 700; }
+  .lg .n { font-variant-numeric: tabular-nums; opacity: .85; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: 0 0 auto; background: var(--c, #fff); }
+  .headhint { font-size: 12.5px; opacity: .85; margin: 8px 0 0; }
+
+  nav.jump {
+    position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+    display: flex; gap: 6px; padding: 8px 0; overflow-x: auto; scrollbar-width: none;
   }
-  nav.tabs button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: var(--on-navy); font-weight: 700; }
-  nav.tabs .n { font-size: 12px; opacity: .8; margin-left: 3px; font-variant-numeric: tabular-nums; }
-  @media (max-width: 420px) { nav.tabs { gap: 4px; } nav.tabs button { flex: 1 1 auto; padding: 8px 7px; font-size: 13.5px; } nav.tabs .n { display: none; } }
-
-  .sidos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin-top: 12px; }
-  @media (min-width: 640px) { .sidos { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
-  .sido {
-    border: 1px solid var(--line); background: var(--card); border-radius: 9px; cursor: pointer;
-    padding: 6px 2px; text-align: center; min-height: 46px; line-height: 1.2;
+  nav.jump::-webkit-scrollbar { display: none; }
+  nav.jump a {
+    flex: 0 0 auto; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--card);
+    border-radius: 999px; padding: 6px 12px; font-size: 13.5px; white-space: nowrap; min-height: 36px; display: inline-flex; align-items: center;
   }
-  .sido b { display: block; font-size: 14px; }
-  .sido span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .sido.zero span { opacity: .6; }
-  .sido[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
-  .sido[aria-pressed="true"] span { color: var(--on-navy); opacity: .85; }
+  nav.jump a.kw { border-color: var(--navy); color: var(--navy); font-weight: 700; }
 
-  section.panel { margin-top: 12px; }
-  .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
-  .box h2 { font-size: 16px; margin: 0 0 8px; }
-  .hint { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-top: 12px; }
+  .box h2 { font-size: 16.5px; margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .box h2 .sub { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .box h2 .num { font-size: 13px; color: var(--muted); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .box.kwu { border: 2px solid var(--navy); }
+  .hint { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .prep { background: var(--navy-soft); border-radius: var(--radius); padding: 12px 14px; margin-top: 12px; font-size: 14px; }
+  .notice { background: var(--bad-bg); color: var(--bad); border-radius: var(--radius); padding: 14px; margin-top: 12px; font-size: 14px; }
 
-  .bars { display: grid; gap: 3px; }
+  /* 표 공통: 좁은 화면에서 가로 스크롤 */
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -14px; padding: 0 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 7px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { font-size: 12.5px; color: var(--muted); font-weight: 650; white-space: nowrap; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  td.c, th.c { text-align: center; }
+  td.nw { white-space: nowrap; }
+
+  /* 히트맵 */
+  table.heat { table-layout: fixed; }
+  table.heat th:first-child, table.heat td:first-child { width: 150px; }
+  table.heat th { white-space: normal; word-break: break-all; line-height: 1.25; padding: 6px 2px; }
+  table.heat td { padding: 2px; border-bottom: 0; }
+  table.heat td.rowlbl { padding: 6px 6px 6px 0; font-size: 13.5px; line-height: 1.3; word-break: keep-all; }
+  @media (max-width: 520px) {
+    table.heat th:first-child, table.heat td:first-child { width: 92px; }
+    table.heat th { font-size: 11.5px; }
+    table.heat td.rowlbl { font-size: 12.5px; }
+    .cell { font-size: 14px; min-height: 38px; }
+  }
+  .cell {
+    width: 100%; min-height: 40px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 15px;
+    font-variant-numeric: tabular-nums; background: var(--h0); color: var(--muted);
+  }
+  .cell:hover { outline: 2px solid var(--navy); outline-offset: -2px; }
+  .cell.z { cursor: default; font-weight: 400; opacity: .7; }
+  .cell.z:hover { outline: 0; }
+  .cell.h1 { background: var(--h1); color: light-dark(#0b2547, #e7e9ee); }
+  .cell.h2 { background: var(--h2); color: light-dark(#0b2547, #ffffff); }
+  .cell.h3 { background: var(--h3); color: light-dark(#0b2547, #ffffff); }
+  .cell.h4 { background: var(--h4); color: light-dark(#ffffff, #0b1a30); }
+  .cell.h5 { background: var(--h5); color: light-dark(#ffffff, #0b1a30); }
+  .cell.tot { background: var(--chip); color: var(--text); }
+  .scale { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .scale i { width: 22px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* 분야 막대 */
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 600px) { .fields { grid-template-columns: 1fr; } }
+  .fields h3 { font-size: 14.5px; margin: 0 0 6px; }
   .bar {
-    display: grid; grid-template-columns: 84px minmax(0, 1fr) 34px; align-items: center; gap: 8px;
+    display: grid; grid-template-columns: 104px minmax(0, 1fr) 34px; align-items: center; gap: 8px; width: 100%;
     border: 0; background: none; padding: 5px 4px; border-radius: 8px; text-align: left; cursor: pointer; min-height: 34px;
   }
   .bar:hover { background: var(--chip); }
-  .bar[aria-pressed="true"] { background: var(--navy-soft); outline: 2px solid var(--navy); }
   .bar .lbl { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bar .track { display: block; height: 12px; background: var(--bar-bg); border-radius: 6px; overflow: hidden; }
-  .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 6px; }
+  .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; }
   .bar .num { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
-  .bar.wide { grid-template-columns: 112px minmax(0, 1fr) 34px; }
-  .more { margin-top: 6px; }
 
-  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  /* 목록 표 */
+  table.list { min-width: 640px; }
+  table.list.all { min-width: 1060px; }
+  table.list td { font-size: 13.5px; }
+  .tt a { color: var(--text); text-decoration: none; font-weight: 650; }
+  .tt a:hover { text-decoration: underline; color: var(--accent); }
+  .tt .corp { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+  .tt .ext { color: var(--accent); font-size: 12px; margin-left: 2px; }
+  .pill { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; display: inline-block; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.end { background: var(--chip); color: var(--muted); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  .tag { font-size: 11.5px; padding: 1px 6px; border-radius: 5px; background: var(--chip); color: var(--muted); white-space: nowrap; margin-left: 4px; }
+  .tag.new { background: var(--bad); color: #fff; font-weight: 700; }
+  .tag.warn { background: var(--bad-bg); color: var(--bad); }
+  .tag.kwu { background: var(--navy-soft); color: var(--navy); font-weight: 650; }
+  .tag.grad { background: var(--ok-bg); color: var(--ok); font-weight: 650; }
+  .unk { color: var(--muted); font-style: normal; border: 1px dashed var(--line); border-radius: 5px; padding: 0 5px; font-size: 12px; white-space: nowrap; }
+  .tp { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .pay { font-weight: 650; white-space: nowrap; }
+  .pay small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .dim { color: var(--muted); }
+  .empty { text-align: center; color: var(--muted); padding: 22px 10px; }
+
+  /* 필터 */
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
   @media (min-width: 640px) { .filters { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .filters label.f { display: grid; gap: 3px; font-size: 12.5px; color: var(--muted); }
-  .filters select, .filters input[type=search], .search {
-    width: 100%; font-size: 16px; padding: 8px 10px; border-radius: 8px; min-height: 42px;
+  .filters select, .filters input[type=search] {
+    width: 100%; font-size: 16px; padding: 7px 9px; border-radius: 8px; min-height: 42px;
     border: 1px solid var(--line); background: var(--bg); color: var(--text);
   }
   .filters .full { grid-column: 1 / -1; }
-  .checks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
-  .checks label, .chk {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 14px; min-height: 38px;
+  .chk {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 14px; min-height: 40px;
     background: var(--chip); padding: 6px 12px; border-radius: 999px; cursor: pointer; user-select: none;
   }
-  .checks input, .chk input { margin: 0; width: 16px; height: 16px; accent-color: var(--navy); }
-  .foot-row { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chk input { margin: 0; width: 16px; height: 16px; accent-color: var(--navy); }
+  .row { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .btn {
     font-size: 14px; padding: 8px 14px; border-radius: 8px; cursor: pointer; min-height: 40px;
     border: 1px solid var(--line); background: var(--card);
   }
+  .btn.more { width: 100%; margin-top: 10px; }
+  .sortbtn { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; color: inherit; font-weight: 650; white-space: nowrap; }
   .count b { font-variant-numeric: tabular-nums; }
+  .active-f { font-size: 13px; color: var(--navy); font-weight: 650; }
 
-  .list { display: grid; gap: 10px; }
-  .job { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 14px; }
-  .job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .corp { font-size: 13.5px; color: var(--muted); margin: 0; }
-  .title { font-size: 16px; font-weight: 650; margin: 2px 0 6px; line-height: 1.38; word-break: keep-all; overflow-wrap: anywhere; }
-  .dday {
-    flex: 0 0 auto; font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    background: var(--chip); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap;
-  }
-  .dday.soon { background: var(--bad-bg); color: var(--bad); }
-  .meta { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 13.5px; color: var(--muted); margin: 0 0 6px; }
-  .meta .pay { color: var(--text); font-weight: 650; }
-  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px; }
-  .badge { font-size: 12.5px; padding: 2px 8px; border-radius: 6px; background: var(--chip); color: var(--muted); }
-  .badge.new { background: var(--bad); color: #fff; font-weight: 700; }
-  .badge.grad { background: var(--ok-bg); color: var(--ok); font-weight: 650; }
-  .badge.check { background: var(--bad-bg); color: var(--bad); }
-  .badge.unk { background: none; border: 1px dashed var(--line); }
-  .job-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-  .job-foot a, a.go { color: var(--accent); font-weight: 650; text-decoration: none; font-size: 14px; padding: 8px 2px; white-space: nowrap; flex: 0 0 auto; }
-  .empty { text-align: center; color: var(--muted); padding: 28px 10px; }
-  .prep { background: var(--navy-soft); border-radius: var(--radius); padding: 12px 14px; margin-top: 12px; font-size: 14px; }
-  .prep a { color: var(--accent); font-weight: 650; }
-  .notice { background: var(--bad-bg); color: var(--bad); border-radius: var(--radius); padding: 14px; margin-top: 12px; font-size: 14px; }
-
-  table.st { width: 100%; border-collapse: collapse; font-size: 14px; }
-  table.st th, table.st td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  table.st th { font-size: 12.5px; color: var(--muted); font-weight: 650; }
-  table.st td.r, table.st th.r { text-align: right; font-variant-numeric: tabular-nums; }
-  .pill { font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .pill.ok { background: var(--ok-bg); color: var(--ok); }
-  .pill.bad { background: var(--bad-bg); color: var(--bad); }
-  .errline td { color: var(--bad); font-size: 13px; padding-top: 0; border-bottom: 1px solid var(--line); }
-  tr.has-err td { border-bottom: 0; }
-  .links { display: grid; gap: 8px; }
+  /* 링크 목록 */
+  .links { display: grid; gap: 2px; }
   .lo { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
-  .lo small { display: block; color: var(--muted); font-size: 13px; }
+  .lo small { display: block; color: var(--muted); font-size: 12.5px; }
+  .lo a { color: var(--accent); font-weight: 650; text-decoration: none; white-space: nowrap; padding: 6px 2px; }
+  h3.grp { font-size: 14px; margin: 14px 0 2px; }
   .rules { margin: 0; padding-left: 18px; }
   .rules li { margin-bottom: 6px; }
+  .errline td { color: var(--bad); font-size: 12.5px; padding-top: 0; }
+  tr.has-err td { border-bottom: 0; }
 
   footer.foot { font-size: 13px; color: var(--muted); margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); }
   footer.foot p { margin: 4px 0; }
@@ -182,135 +223,144 @@
 </head>
 <body>
 
+<!-- 0. 머리말 -->
 <header class="top">
   <div class="inner">
     <p class="op" id="op">광주여자대학교 물리치료학과</p>
     <h1 id="siteTitle">전국 물리치료사 구인 현황</h1>
     <p class="updated"><span class="dot" id="dot"></span><span id="ago">불러오는 중…</span><span>· 1시간마다 자동 수집</span></p>
-    <div class="kpis" aria-live="polite">
-      <div class="kpi"><b id="kOpen">–</b><span>전국 모집중</span></div>
-      <div class="kpi"><b id="kToday">–</b><span>오늘 새 공고</span></div>
-      <div class="kpi"><b id="kGrad">–</b><span>신입가능</span></div>
-      <div class="kpi"><b id="kPay">–</b><span>월급 중앙값</span></div>
+    <div class="kpis">
+      <div class="kpi"><b id="kOpen">–</b><span>모집 중 공고</span></div>
+      <div class="kpi"><b id="kNew">–</b><span>오늘 새 공고</span></div>
+      <div class="kpi"><b id="kGrad">–</b><span>신입 지원 가능</span></div>
+      <div class="kpi"><b id="kKwu">–</b><span>학과 취업공지</span></div>
     </div>
+    <div class="legend" id="legend" role="group" aria-label="기관 유형으로 거르기"></div>
+    <p class="headhint">칸이나 숫자를 누르면 아래 <b>전체 공고 목록</b>이 그 조건으로 걸러집니다.</p>
   </div>
 </header>
 
 <div class="wrap">
-  <nav class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-tab="jobs">채용 공고<span class="n" id="tnJobs"></span></button>
-    <button role="tab" aria-selected="false" data-tab="posts">카페·게시판<span class="n" id="tnPosts"></span></button>
-    <button role="tab" aria-selected="false" data-tab="kwu">광주여대 공지<span class="n" id="tnKwu"></span></button>
-    <button role="tab" aria-selected="false" data-tab="status">출처 상태</button>
+  <nav class="jump" aria-label="바로가기">
+    <a href="#s1">현황</a><a href="#s4">대학병원</a><a href="#s5">종합·공공</a><a href="#s6" class="kw">광주여대 공지</a>
+    <a href="#s7">전체 목록</a><a href="#s8">카페 글</a><a href="#s9">직접 확인</a><a href="#s10">출처 상태</a><a href="#s11">분류 기준</a>
   </nav>
 
   <div id="loadError" class="notice" hidden></div>
-  <div id="prepNote" class="prep" hidden>
-    <b>채용 공고 자동 수집을 준비하고 있습니다.</b> 고용24 등 채용 사이트 연결 전까지는
-    <a href="#kwu">광주여대 취업공지</a>를 먼저 확인하세요. (학과 공지는 1시간마다 자동 갱신)
-  </div>
+  <div id="prepNote" class="prep" hidden></div>
 
-  <div id="sidoBox">
-    <div class="sidos" id="sidos" role="group" aria-label="시도 선택"></div>
-  </div>
+  <!-- 1. 기관 유형 × 권역 -->
+  <section class="box" id="s1">
+    <h2>기관 유형 × 권역 <span class="sub">모집 중</span></h2>
+    <p class="hint">색이 진할수록 공고가 많습니다. 칸을 누르면 그 조건의 공고만 아래 목록에 나옵니다.</p>
+    <div class="scroll"><table class="heat" id="heatOrg"></table></div>
+    <div class="scale" aria-hidden="true">적음 <i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i><i style="background:var(--h5)"></i> 많음</div>
+  </section>
 
-  <!-- 채용 공고 -->
-  <section class="panel" id="tab-jobs" role="tabpanel">
-    <div class="box" id="sggBox">
-      <h2 id="sggTitle">시군구별 모집중 공고</h2>
-      <p class="hint">막대를 누르면 아래 목록이 그 지역으로 걸러집니다. 다시 누르면 해제됩니다.</p>
-      <div class="bars" id="barsSgg"></div>
-      <button class="btn more" id="sggMore" type="button" hidden></button>
-    </div>
+  <!-- 2. 병원급 세부 유형 × 권역 -->
+  <section class="box" id="s2">
+    <h2>병원급 세부 유형 × 권역 <span class="sub">모집 중</span></h2>
+    <p class="hint">기관 유형이 '병원급'인 공고만 세분했습니다.</p>
+    <div class="scroll"><table class="heat" id="heatSub"></table></div>
+  </section>
 
-    <div class="box">
-      <h2 id="orgTitle">기관 유형별</h2>
-      <div class="bars" id="barsOrg"></div>
-    </div>
+  <!-- 3. 분야 -->
+  <section class="box" id="s3">
+    <h2>병원급·의원급 분야별 구분 <span class="sub">모집 중</span></h2>
+    <div class="fields" id="fieldBars"></div>
+  </section>
 
-    <div class="box" id="filterBox">
-      <h2>공고 찾기</h2>
-      <div class="filters">
-        <label class="f">시도 <select id="fSido"></select></label>
-        <label class="f">시군구 <select id="fSgg"></select></label>
-        <label class="f">기관 유형 <select id="fOrg"></select></label>
-        <label class="f">정렬
-          <select id="fSort">
-            <option value="latest">최신 순</option>
-            <option value="deadline">마감 임박 순</option>
-            <option value="pay">급여 높은 순</option>
-          </select>
-        </label>
-        <label class="f full">검색어 (기관명·제목·태그)
-          <input type="search" id="fQuery" placeholder="예: 도수, 기숙사, 요양병원" autocomplete="off">
-        </label>
-        <div class="checks">
-          <label><input type="checkbox" id="fGrad"> 신입가능만</label>
-          <label><input type="checkbox" id="fPay"> 급여 공개만</label>
-          <label><input type="checkbox" id="fNew"> NEW만 (24시간)</label>
-        </div>
-        <div class="foot-row">
-          <span class="count">결과 <b id="resultCount">0</b>건</span>
-          <button class="btn" id="btnReset" type="button">필터 초기화</button>
-        </div>
+  <!-- 4. 대학병원 -->
+  <section class="box" id="s4">
+    <h2>전국 대학병원 공고 <span class="sub">최근 90일 · 마감 포함</span> <span class="num" id="n4"></span></h2>
+    <div class="scroll"><table class="list" id="tUniv"></table></div>
+  </section>
+
+  <!-- 5. 종합병원·공공기관 -->
+  <section class="box" id="s5">
+    <h2>종합병원·공공기관 공고 <span class="sub">전국 · 최근 90일</span> <span class="num" id="n5"></span></h2>
+    <p class="hint">'보건직'처럼 직종이 묶인 공고는 물리치료사 모집 여부를 공고문에서 확인하세요.</p>
+    <div class="scroll"><table class="list" id="tGen"></table></div>
+  </section>
+
+  <!-- 6. 광주여대 -->
+  <section class="box kwu" id="s6">
+    <h2>광주여대 물리치료학과 취업공지 <span class="sub">최근 90일</span> <span class="num" id="n6"></span></h2>
+    <p class="hint">학과 홈페이지 취업공지 게시판 글입니다. 지역은 제목의 [기관명]으로 추정했고, 모르는 기관은 <i class="unk">지역 미상</i>으로 표시합니다. 마감일은 원문에서 확인하세요.
+      <a id="kwuLink" href="#" target="_blank" rel="noopener noreferrer" hidden>게시판 바로가기 ↗</a></p>
+    <div class="scroll"><table class="list" id="tKwu"></table></div>
+  </section>
+
+  <!-- 7. 전체 공고 목록 -->
+  <section class="box" id="s7">
+    <h2>전체 공고 목록 <span class="num" id="n7"></span></h2>
+    <div class="filters">
+      <label class="f">상태 <select id="fStatus"><option value="open">모집 중만</option><option value="all">마감 포함</option></select></label>
+      <label class="f">권역 <select id="fGroup"></select></label>
+      <label class="f">시도 <select id="fSido"></select></label>
+      <label class="f">기관 유형 <select id="fOrg"></select></label>
+      <label class="f">병원 세부 <select id="fSub"></select></label>
+      <label class="f">분야 <select id="fField"></select></label>
+      <label class="f">출처 <select id="fSource"></select></label>
+      <label class="f">급여 <select id="fPay">
+        <option value="">전체</option><option value="pub">연봉·월급 공개</option><option value="unit">시급·일당·건당</option><option value="none">급여 미공개</option>
+      </select></label>
+      <label class="f">정렬 <select id="fSort">
+        <option value="latest">최근 등록순</option><option value="payDesc">급여 높은 순</option><option value="payAsc">급여 낮은 순</option>
+      </select></label>
+      <label class="f full" style="grid-column: span 2">검색어 <input type="search" id="fQuery" placeholder="예: 도수, 기숙사, 요양병원" autocomplete="off"></label>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="fGrad"> 신입 지원 가능</label>
+        <span class="count">결과 <b id="resultCount">0</b>건</span>
+        <button class="btn" id="btnReset" type="button">필터 초기화</button>
       </div>
     </div>
-
-    <div class="list" id="jobList"></div>
-    <button class="btn more" id="jobMore" type="button" hidden style="width:100%;margin-top:10px"></button>
+    <div class="scroll"><table class="list all" id="tAll"></table></div>
+    <button class="btn more" id="allMore" type="button" hidden></button>
   </section>
 
-  <!-- 카페·게시판 글 -->
-  <section class="panel" id="tab-posts" role="tabpanel" hidden>
-    <div class="box">
-      <h2>카페 구인 글</h2>
-      <p class="hint">검색에 공개된 카페 글 중 제목에 '구인·모집·채용'과 '물리치료' 단어가 모두 있는 글만 모읍니다. 제목·날짜·링크만 보여 줍니다.</p>
-      <input class="search" type="search" id="pQuery" placeholder="제목 검색" autocomplete="off">
-      <div style="margin-top:8px"><label class="chk"><input type="checkbox" id="pUnknown" checked> 지역을 알 수 없는 글도 보기</label></div>
-    </div>
-    <div class="list" id="postList"></div>
+  <!-- 8. 카페 -->
+  <section class="box" id="s8">
+    <h2>카페 구인 글 <span class="num" id="n8"></span></h2>
+    <p class="hint">네이버 검색에 공개된 카페 글의 제목과 링크입니다. 작성자·연락처는 저장하지 않습니다.</p>
+    <div class="scroll"><table class="list" id="tCafe"></table></div>
   </section>
 
-  <!-- 광주여대 취업공지 -->
-  <section class="panel" id="tab-kwu" role="tabpanel" hidden>
-    <div class="box">
-      <h2 id="kwuTitle">광주여대 물리치료학과 취업공지</h2>
-      <p class="hint">학과 홈페이지 취업공지 게시판의 최신 글입니다. 「채용 공고」 탭의 지역 선택과 관계없이 <b>전체 글</b>을 보여 줍니다. 지역은 제목의 [기관명]으로 추정했습니다. <a class="go" id="kwuLink" href="#" target="_blank" rel="noopener noreferrer" hidden>게시판 바로가기 ↗</a></p>
-    </div>
-    <div class="list" id="kwuList"></div>
+  <!-- 9. 직접 확인 -->
+  <section class="box" id="s9">
+    <h2>자동 수집이 안 되는 병원 — 직접 확인</h2>
+    <p class="hint">로그인이 필요하거나, 자동 확인을 막았거나, 아직 주소를 확인 중인 곳입니다. 원문에서 직접 확인하세요.</p>
+    <div id="linkOnly"></div>
   </section>
 
-  <!-- 출처 상태 -->
-  <section class="panel" id="tab-status" role="tabpanel" hidden>
-    <div class="box">
-      <h2>출처별 수집 상태</h2>
-      <p class="hint" id="lastRun"></p>
-      <table class="st">
-        <thead><tr><th>출처</th><th>상태</th><th class="r">건수</th><th class="r">확인</th></tr></thead>
-        <tbody id="stBody"></tbody>
-      </table>
-      <div id="stNotes"></div>
-    </div>
-    <div class="box">
-      <h2>자동 수집하지 않는 곳 (로그인 필요)</h2>
-      <p class="hint">회원 로그인이 필요한 곳은 수집하지 않고 바로가기만 둡니다.</p>
-      <div class="links" id="linkOnly"></div>
-    </div>
-    <div class="box">
-      <h2>수집 기준</h2>
-      <ul class="rules">
-        <li><b>대상</b>: 제목·업종에 <span id="kwList">물리치료 관련 단어</span>가 있는 공고. 작업치료사·언어치료사 등<b>만</b> 뽑는 공고는 뺍니다.</li>
-        <li><b>신입가능</b>: '신입', '경력무관', '졸업예정', '면허취득예정' 등의 표현이 있는 공고.</li>
-        <li><b>월급</b>: 연봉은 12로 나눠 월로 환산. 시급·일급·건당은 숫자 비교에서 빼고 글로만 보여 줍니다.</li>
-        <li><b>중복</b>: 같은 기관 + 비슷한 제목(80% 이상)은 하나만. 우선순위 고용24 › 공공기관 API › 카페 › 학과 게시판.</li>
-        <li><b>NEW</b>: 처음 수집된 지 24시간 이내이면서 등록일이 3일 이내. <b>확인 필요</b>: 공공기관 통합 공고처럼 제목에 물리치료가 없는 공고.</li>
-        <li><b>갱신</b>: 1시간마다 자동 수집(GitHub 사정으로 몇 분 늦을 수 있음). 열어 둔 화면은 <span id="refMin">10</span>분마다 다시 읽습니다.</li>
-      </ul>
-    </div>
+  <!-- 10. 출처 상태 -->
+  <section class="box" id="s10">
+    <h2>출처 상태</h2>
+    <p class="hint" id="lastRun"></p>
+    <div class="scroll"><table id="tStatus" style="min-width:560px"></table></div>
+    <div id="stNotes"></div>
+  </section>
+
+  <!-- 11. 분류 기준 -->
+  <section class="box" id="s11">
+    <h2>분류 기준과 한계</h2>
+    <ul class="rules">
+      <li><b>기관 유형</b>은 기관명 단어로 아래 순서대로 정하고, 먼저 맞는 것으로 확정합니다.
+        ① 대학병원급(대학교·대학병원·의과대학·세브란스 등, 이름에 요양·노인전문이 있으면 제외) → ② 공공기관(국립·시립·도립, 의료원, 보건소, 공단, 보훈, 권역재활병원, 적십자, 공공 채용 사이트 출처) → ③ 3차·종합병원급(종합병원, 지역 주요 종합병원 목록) → ④ 요양·복지시설(요양원·주간보호·재가·복지관) → ⑤ 병원급(병원·의료법인) → ⑥ 의원급(의원·정형외과·재활의학과·마취통증·신경외과·한의원) → ⑦ 기타(센터·기업).</li>
+      <li><b>병원 세부</b>(병원급만): 요양병원 → 한방병원 → 회복기 재활 전문병원 → 수술 전문병원(관절·척추) → 일반 병원.</li>
+      <li><b>분야</b>: 신경계(신경계·뇌졸중·재활병원·소아·로봇·보바스) / 노인·요양재활(요양병원·요양시설) / 근골격계(도수·정형·통증·척추·관절·스포츠·한방병원) / 일반·기타.</li>
+      <li><b>급여</b>: 1,000만원 이상은 연봉, 100~999만원은 월급(×12로 연봉 환산해 정렬), 시급·일당·건당은 따로, 미기재는 '급여 미공개'.</li>
+      <li><b>기간</b>: 고용24처럼 지금 올라 있는 공고는 모집 중만, 공공기관·병원 채용 사이트·학과 취업공지는 <b>최근 90일</b>(마감 포함)을 보여 줍니다.</li>
+      <li><b>중복</b>: 같은 기관 + 비슷한 제목은 하나만 남깁니다. 우선순위 고용24 › 잡알리오 › 지역 공공일자리 › 클린아이 › 병원 채용 사이트 › 광주여대 취업공지 › 카페. 학과 공지에도 있으면 <span class="tag kwu">학과 공지</span> 표시.</li>
+      <li><b>NEW</b>: 처음 수집된 지 24시간 이내이면서 등록일이 3일 이내. <b>확인 필요</b>: 제목에 물리치료가 없는 통합 공고.</li>
+      <li><b>갱신</b>: 1시간마다 자동 수집(공공기관·병원 사이트는 6시간마다). 열어 둔 화면은 <span id="refMin">10</span>분마다 다시 읽습니다.</li>
+    </ul>
+    <h3 class="grp">권역 구성</h3>
+    <div class="scroll"><table id="tGroups"></table></div>
   </section>
 
   <footer class="foot">
-    <p><b>분류는 키워드 기준이라 일부 오분류가 있을 수 있습니다. 지원 전 반드시 원문을 확인하세요.</b></p>
+    <p><b>키워드 자동 분류라 일부 오분류가 있을 수 있습니다. 지원 전 반드시 원문을 확인하세요.</b></p>
     <p id="opLine"></p>
     <p id="sampleNote" hidden></p>
   </footer>
@@ -318,330 +368,305 @@
 
 <script>
 {
-  const ORG_TYPES = ["대학·종합병원", "재활·요양병원", "정형외과·의원", "한방", "보건소·공공", "통합돌봄", "스포츠·센터"];
-  const SIDO_DEFAULT = ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
-  const KWU = "학과 게시판";
-  const PAGE = 40;
-  const TABS = ["jobs", "posts", "kwu", "status"];
+  const ORG_TYPES = ["대학병원급", "공공기관", "3차·종합병원급", "요양·복지시설", "병원급", "의원급", "기타(센터·기업)"];
+  const SUBS = ["요양병원", "한방병원", "회복기 재활 전문병원", "수술 전문병원(관절·척추)", "일반 병원"];
+  const FIELDS = ["신경계", "노인·요양재활", "근골격계(도수)", "일반·기타"];
+  const GROUPS_DEFAULT = { "수도권": ["서울", "경기", "인천"], "충청권": ["대전", "세종", "충북", "충남"],
+    "호남제주권": ["광주", "전북", "전남", "제주"], "영남강원권": ["부산", "대구", "울산", "경북", "경남", "강원"] };
+  const KWU = "광주여대 취업공지";
+  const UNK = "지역 미상";
+  const PAGE = 50;
+  const FDEF = { status: "open", group: "", sido: "", org: "", sub: "", field: "", source: "", pay: "", sort: "latest", q: "", grad: false };
 
-  const S = {
-    cfg: {}, meta: null, jobs: [], posts: [], loaded: false,
-    sido: null, sgg: "", org: "", q: "", grad: false, pay: false, isNew: false, sort: "latest",
-    shown: PAGE, sggAll: false, pq: "", pUnknown: true, tab: "jobs"
-  };
+  const S = { cfg: {}, meta: null, jobs: [], posts: [], loaded: false, f: { ...FDEF }, shown: PAGE };
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+  const typeColor = t => { const i = ORG_TYPES.indexOf(t); return i < 0 ? "var(--muted)" : `var(--t${i + 1})`; };
 
   // ---------- 날짜 (한국 시간) ----------
   const kstDate = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
   const today = () => kstDate(Date.now());
+  const isDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
   const days = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
-  // NEW = 처음 수집된 지 24시간 이내 + 공고 등록(게시)일이 3일 이내
-  //  (처음 연결한 출처의 옛 글이 한꺼번에 NEW로 뜨지 않게)
-  const recent = r => { const d = r.reg || r.date; return !/^\d{4}-\d{2}-\d{2}$/.test(d || "") || days(d, today()) <= 3; };
+  const since90 = () => kstDate(Date.now() - 90 * 864e5);
+  const recent = r => { const d = r.reg || r.date; return !isDate(d) || days(d, today()) <= 3; };
   const isNew = r => !!r.firstSeen && Date.now() - Date.parse(r.firstSeen) < 24 * 3600e3 && recent(r);
+  const md = d => isDate(d) ? d.slice(5).replace("-", ".") : (d || "");
   function ago(iso) {
     const t = Date.parse(iso);
-    if (!t) return "기록 없음";
+    if (!t) return "갱신 기록 없음";
     const m = Math.max(0, Math.round((Date.now() - t) / 60000));
-    if (m < 1) return "방금";
-    if (m < 60) return m + "분 전";
-    if (m < 60 * 48) return Math.floor(m / 60) + "시간 " + (m % 60 ? (m % 60) + "분 " : "") + "전";
-    return Math.floor(m / 1440) + "일 전";
+    if (m < 1) return "최근 갱신 방금";
+    if (m < 60) return `최근 갱신 ${m}분 전`;
+    if (m < 1440) return `최근 갱신 ${Math.floor(m / 60)}시간 ${m % 60}분 전`;
+    return `최근 갱신 ${Math.floor(m / 1440)}일 전`;
   }
-  function hhmm(iso) {
-    const t = Date.parse(iso); if (!t) return "–";
-    const k = new Date(t + 9 * 3600e3).toISOString();
-    return k.slice(5, 10).replace("-", ".") + " " + k.slice(11, 16);
-  }
+  const hhmm = iso => { const t = Date.parse(iso); if (!t) return "–"; const d = new Date(t + 9 * 3600e3).toISOString(); return `${d.slice(5, 7)}.${d.slice(8, 10)} ${d.slice(11, 16)}`; };
 
-  // ---------- 계산 ----------
-  const isOpen = r => r.status !== "마감" && !(/^\d{4}-\d{2}-\d{2}$/.test(r.deadline || "") && r.deadline < today());
-  const median = a => {
-    const v = a.filter(n => typeof n === "number" && n > 0).sort((x, y) => x - y);
-    if (!v.length) return null;
-    const m = v.length >> 1;
-    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
-  };
-  const manwon = n => n == null ? "–" : Math.round(n / 1e4).toLocaleString("ko-KR") + "만";
-  const sidoList = () => S.cfg.sidoList || SIDO_DEFAULT;
+  // ---------- 데이터 도우미 ----------
+  const groups = () => S.cfg.regionGroups || GROUPS_DEFAULT;
+  const groupOf = s => Object.keys(groups()).find(g => groups()[g].includes(s)) || null;
+  const rg = r => r.regionGroup || groupOf(r.sido) || null;
+  const isOpen = r => r.status !== "마감";
+  const in90 = r => (r.reg || "") >= since90() || r.window !== "90d";
   const openJobs = () => S.jobs.filter(isOpen);
-  // 채용 공고 출처(고용24·공공기관 API)가 하나라도 성공했는가 — 키 등록 전에는 false
-  const jobSourceReady = () => openJobs().length > 0 || !S.meta || (S.meta.sources || []).some(s => s.ok && (s.name === "고용24" || s.name === "공공기관 API"));
-  const inSido = r => !S.sido || r.sido === S.sido;
-
-  function count(rows, key) {
-    const c = {};
-    rows.forEach(r => { const k = r[key] || ""; c[k] = (c[k] || 0) + 1; });
-    return c;
+  const jobSourceReady = () => !!(S.meta && (S.meta.sources || []).some(s => s.ok && s.name !== KWU && s.window !== "posts"));
+  const payAnnual = r => r.payAnnual ?? (r.payMonthly ? r.payMonthly * 12 : null);
+  const payKind = r => r.payKind || (r.payMonthly ? "monthly" : "none");
+  function payHtml(r) {
+    const k = payKind(r), a = payAnnual(r);
+    if (k === "annual") return `<span class="pay">연 ${Math.round(a / 1e4).toLocaleString()}만</span>`;
+    if (k === "monthly") return `<span class="pay">월 ${Math.round((r.payMonthly || a / 12) / 1e4).toLocaleString()}만<small>연 ${Math.round(a / 1e4).toLocaleString()}만 환산</small></span>`;
+    if (k === "unit") return `<span class="pay">${esc((r.payText || "시급·건당").slice(0, 18))}</span>`;
+    return `<span class="dim">미공개</span>`;
   }
+  const region = r => r.sido ? esc(r.sido) + (r.sigungu ? ` <span class="dim">${esc(r.sigungu)}</span>` : "") : `<i class="unk">${UNK}</i>`;
+  const statusPill = r => isOpen(r) ? `<span class="pill ok">모집 중</span>` : `<span class="pill end">마감</span>`;
+  const typeCell = r => `<span class="tp"><span class="sw" style="--c:${typeColor(r.orgType)}"></span>${esc(r.orgType || "–")}</span>`;
+  function dl(r) {
+    if (!isDate(r.deadline)) return `<span class="dim">${esc(r.deadline || "–")}</span>`;
+    const d = days(today(), r.deadline);
+    if (d < 0) return `<span class="dim">${md(r.deadline)}</span>`;
+    return `${md(r.deadline)} <span class="${d <= 3 ? "pill bad" : "dim"}">D-${d}</span>`;
+  }
+  function titleCell(r, withCorp = true) {
+    const u = safeUrl(r.url);
+    const t = esc(r.title);
+    const tags = [
+      isNew(r) ? `<span class="tag new">NEW</span>` : "",
+      r.career === "신입가능" ? `<span class="tag grad">신입 가능</span>` : "",
+      (r.tags || []).includes("확인 필요") ? `<span class="tag warn">확인 필요</span>` : "",
+      r.alsoInKwu ? `<span class="tag kwu">학과 공지</span>` : ""
+    ].join("");
+    return `<td class="tt">${withCorp && r.corp ? `<span class="corp">${esc(r.corp)}</span>` : ""}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}<span class="ext">↗</span></a>` : t}${tags}</td>`;
+  }
+  const byReg = (a, b) => (b.reg || "").localeCompare(a.reg || "") || (b.firstSeen || "").localeCompare(a.firstSeen || "");
 
-  // ---------- 상단 ----------
+  // ---------- 0. 머리말 ----------
   function renderHeader() {
-    const c = S.cfg;
-    if (c.operator) { $("op").textContent = c.operator; $("opLine").textContent = "운영: " + c.operator; }
-    if (c.siteTitle) { $("siteTitle").textContent = c.siteTitle; document.title = c.siteTitle; }
+    const open = openJobs();
+    $("kOpen").textContent = open.length.toLocaleString();
+    $("kNew").textContent = open.filter(isNew).length.toLocaleString();
+    $("kGrad").textContent = open.filter(r => r.career === "신입가능").length.toLocaleString();
+    $("kKwu").textContent = S.jobs.filter(r => r.source === KWU && in90(r)).length.toLocaleString();
+    const items = [["", "모집 중 전체", open.length]].concat(ORG_TYPES.map(t => [t, t, open.filter(r => r.orgType === t).length]));
+    $("legend").innerHTML = items.map(([k, label, n]) =>
+      `<button class="lg" type="button" data-org="${esc(k)}" aria-pressed="${S.f.org === k && S.f.status === "open"}">${k ? `<span class="sw" style="--c:${typeColor(k)}"></span>` : ""}${esc(label)} <span class="n">${n}</span></button>`).join("");
     updateAgo();
-    const rows = openJobs();
-    const t = today();
-    $("kOpen").textContent = rows.length.toLocaleString("ko-KR");
-    $("kToday").textContent = rows.filter(r => r.firstSeen && kstDate(Date.parse(r.firstSeen)) === t && recent(r)).length;
-    $("kGrad").textContent = rows.filter(r => r.career === "신입가능").length;
-    $("kPay").textContent = manwon(median(rows.map(r => r.payMonthly)));
-    const ready = jobSourceReady();
-    $("prepNote").hidden = ready;
-    if (!ready) ["kOpen", "kToday", "kGrad", "kPay"].forEach(id => { $(id).textContent = "준비 중"; $(id).classList.add("prepnum"); });
-    else ["kOpen", "kToday", "kGrad", "kPay"].forEach(id => $(id).classList.remove("prepnum"));
-    $("tnJobs").textContent = rows.length;
-    $("tnPosts").textContent = S.posts.filter(p => p.source !== KWU).length;
-    $("tnKwu").textContent = S.posts.filter(p => p.source === KWU).length;
-    $("refMin").textContent = c.refreshMinutes || 10;
+    const prep = $("prepNote");
+    if (S.loaded && !jobSourceReady()) {
+      prep.hidden = false;
+      prep.innerHTML = `지금은 <b>광주여대 물리치료학과 취업공지</b>만 연결되어 있어 그 공고로 현황을 보여 줍니다. 고용24·공공기관·병원 채용 사이트가 연결되면 전국 공고가 함께 표시됩니다. <a href="#s10">출처 상태 보기</a>`;
+    } else prep.hidden = true;
   }
   function updateAgo() {
     const stamp = (S.meta && S.meta.lastRun) || S.updated;
-    if (!stamp) return;
-    $("ago").textContent = "최근 갱신: " + ago(stamp);
-    $("dot").classList.toggle("stale", Date.now() - Date.parse(stamp) > 3 * 3600e3);
+    $("ago").textContent = stamp ? ago(stamp) : "갱신 기록 없음";
+    const t = Date.parse(stamp);
+    $("dot").classList.toggle("stale", !t || Date.now() - t > 90 * 60000);
   }
 
-  // ---------- 시도 버튼 ----------
-  function renderSidos() {
-    const rows = openJobs();
-    const c = count(rows, "sido");
-    const btn = (key, label, n) =>
-      `<button type="button" class="sido${n ? "" : " zero"}" data-sido="${esc(key)}" aria-pressed="${(S.sido || "") === key}"><b>${esc(label)}</b><span>${n}</span></button>`;
-    $("sidos").innerHTML = btn("", "전국", rows.length) + sidoList().map(s => btn(s, s, c[s] || 0)).join("");
+  // ---------- 1·2. 히트맵 ----------
+  function level(n, max) {
+    if (!n) return "z";
+    const r = n / max;
+    return r > .8 ? "h5" : r > .6 ? "h4" : r > .4 ? "h3" : r > .2 ? "h2" : "h1";
+  }
+  function heat(tableId, rows, rowKey, rowLabels, extra) {
+    const G = Object.keys(groups());
+    const hasUnk = rows.some(r => !rg(r));
+    const cols = G.concat(hasUnk ? [UNK] : []);
+    const cnt = (lbl, g) => rows.filter(r => r[rowKey] === lbl && (g === UNK ? !rg(r) : rg(r) === g)).length;
+    const grid = rowLabels.map(l => cols.map(g => cnt(l, g)));
+    const max = Math.max(1, ...grid.flat());
+    const head = `<thead><tr><th>${rowKey === "orgType" ? "기관 유형" : "병원 세부"}</th>${cols.map(g => `<th class="c">${esc(g)}</th>`).join("")}<th class="c">합계</th></tr></thead>`;
+    const btn = (n, cls, f, label) => n
+      ? `<button type="button" class="cell ${cls}" data-f='${esc(JSON.stringify(f))}' title="${esc(label)}: ${n}건" aria-label="${esc(label)} ${n}건, 누르면 목록 거르기">${n}</button>`
+      : `<button type="button" class="cell z" tabindex="-1" aria-label="${esc(label)} 0건" disabled>0</button>`;
+    const body = rowLabels.map((l, i) => {
+      const tot = grid[i].reduce((a, b) => a + b, 0);
+      const pre = rowKey === "orgType" ? `<span class="sw" style="--c:${typeColor(l)}"></span> ` : "";
+      return `<tr><td class="rowlbl">${pre}${esc(l)}</td>${cols.map((g, j) => `<td>${btn(grid[i][j], level(grid[i][j], max), { ...extra, [rowKey === "orgType" ? "org" : "sub"]: l, group: g === UNK ? "unk" : g }, `${l} · ${g}`)}</td>`).join("")}<td>${btn(tot, "tot", { ...extra, [rowKey === "orgType" ? "org" : "sub"]: l }, `${l} · 전국`)}</td></tr>`;
+    }).join("");
+    const colTot = cols.map((g, j) => grid.reduce((a, r) => a + r[j], 0));
+    const all = colTot.reduce((a, b) => a + b, 0);
+    const foot = `<tr><td class="rowlbl"><b>합계</b></td>${cols.map((g, j) => `<td>${btn(colTot[j], "tot", { ...extra, group: g === UNK ? "unk" : g }, `${g} 전체`)}</td>`).join("")}<td>${btn(all, "tot", { ...extra }, "전국 전체")}</td></tr>`;
+    $(tableId).innerHTML = head + `<tbody>${body}${foot}</tbody>`;
+  }
+  function renderHeat() {
+    const open = openJobs();
+    heat("heatOrg", open, "orgType", ORG_TYPES, {});
+    heat("heatSub", open.filter(r => r.orgType === "병원급"), "hospitalSub", S.cfg.hospitalSubOrder || SUBS, { org: "병원급" });
   }
 
-  // ---------- 막대 ----------
-  function bar(label, n, max, key, on, wide) {
-    const pct = max ? Math.round(n / max * 100) : 0;
-    return `<button type="button" class="bar${wide ? " wide" : ""}" data-key="${esc(key)}" aria-pressed="${on}">` +
-      `<span class="lbl">${esc(label)}</span><span class="track"><span class="fill" style="width:${pct}%"></span></span>` +
-      `<span class="num">${n}</span></button>`;
-  }
-  function renderSggBars() {
-    const rows = openJobs().filter(inSido);
-    if (!S.sido) {
-      // 전국: 시도별 막대
-      const c = count(openJobs(), "sido");
-      const list = sidoList().map(s => ({ k: s, n: c[s] || 0 })).sort((a, b) => b.n - a.n);
-      const max = Math.max(1, ...list.map(x => x.n));
-      $("sggTitle").textContent = "시도별 모집중 공고";
-      $("barsSgg").innerHTML = list.map(x => bar(x.k, x.n, max, "sido:" + x.k, false)).join("");
-      $("sggMore").hidden = true;
-      return;
-    }
-    const c = count(rows, "sigungu");
-    let list = Object.keys(c).map(k => ({ k, n: c[k] })).sort((a, b) => (a.k === "") - (b.k === "") || b.n - a.n || a.k.localeCompare(b.k, "ko"));
-    const max = Math.max(1, ...list.map(x => x.n));
-    const LIMIT = 10;
-    const more = list.length > LIMIT;
-    if (more && !S.sggAll) list = list.slice(0, LIMIT).concat(list.slice(LIMIT).filter(x => x.k === S.sgg));
-    $("sggTitle").textContent = S.sido + " 시군구별 모집중 공고";
-    $("barsSgg").innerHTML = list.length ?
-      list.map(x => bar(x.k || "시군구 미상", x.n, max, x.k || "-", S.sgg === (x.k || "-"))).join("") :
-      '<p class="hint">이 지역에는 지금 모집중 공고가 없습니다.</p>';
-    $("sggMore").hidden = !more;
-    $("sggMore").textContent = S.sggAll ? "접기" : `전체 ${Object.keys(c).length}곳 보기`;
-  }
-  function renderOrgBars() {
-    const rows = openJobs().filter(inSido).filter(r => !S.sgg || (r.sigungu || "-") === S.sgg);
-    const c = count(rows, "orgType");
-    const max = Math.max(1, ...ORG_TYPES.map(t => c[t] || 0));
-    $("orgTitle").textContent = (S.sido ? S.sido + (S.sgg && S.sgg !== "-" ? " " + S.sgg : "") : "전국") + " 기관 유형별";
-    $("barsOrg").innerHTML = ORG_TYPES.map(t => bar(t, c[t] || 0, max, t, S.org === t, true)).join("") +
-      (c[""] ? `<p class="hint" style="margin:4px 0 0">유형 미분류 ${c[""]}건</p>` : "");
+  // ---------- 3. 분야 ----------
+  function renderFields() {
+    const open = openJobs();
+    $("fieldBars").innerHTML = ["병원급", "의원급"].map(t => {
+      const rows = open.filter(r => r.orgType === t);
+      const ns = FIELDS.map(f => rows.filter(r => r.field === f).length);
+      const max = Math.max(1, ...ns);
+      return `<div><h3>${esc(t)} <span class="dim" style="font-weight:400">(${rows.length}건)</span></h3>` + FIELDS.map((f, i) =>
+        `<button type="button" class="bar" data-f='${esc(JSON.stringify({ org: t, field: f }))}' aria-label="${esc(t)} ${esc(f)} ${ns[i]}건"><span class="lbl">${esc(f)}</span><span class="track"><span class="fill" style="width:${ns[i] ? Math.max(3, ns[i] / max * 100) : 0}%"></span></span><span class="num">${ns[i]}</span></button>`).join("") + `</div>`;
+    }).join("");
   }
 
-  // ---------- 필터 ----------
+  // ---------- 4·5·6. 90일 목록 ----------
+  function listTable(id, rows, cols, empty) {
+    const H = { st: "상태", rg: "지역", tp: "유형", tt: "기관·공고", src: "출처", reg: "등록", dl: "마감" };
+    const C = {
+      st: r => `<td class="nw">${statusPill(r)}</td>`, rg: r => `<td class="nw">${region(r)}</td>`, tp: r => `<td>${typeCell(r)}</td>`,
+      tt: r => titleCell(r), src: r => `<td class="nw dim">${esc(r.source)}</td>`, reg: r => `<td class="nw">${md(r.reg)}</td>`, dl: r => `<td class="nw">${dl(r)}</td>`
+    };
+    $(id).innerHTML = `<thead><tr>${cols.map(c => `<th>${H[c]}</th>`).join("")}</tr></thead><tbody>` +
+      (rows.length ? rows.map(r => `<tr>${cols.map(c => C[c](r)).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="empty">${empty}</td></tr>`) + `</tbody>`;
+  }
+  function render90() {
+    const pool = S.jobs.filter(r => (r.reg || "") >= since90()).sort(byReg);
+    const univ = pool.filter(r => r.orgType === "대학병원급");
+    const gen = pool.filter(r => r.orgType === "3차·종합병원급" || r.orgType === "공공기관");
+    const kwu = pool.filter(r => r.source === KWU);
+    $("n4").textContent = univ.length + "건"; $("n5").textContent = gen.length + "건"; $("n6").textContent = kwu.length + "건";
+    listTable("tUniv", univ, ["st", "rg", "tt", "src", "reg", "dl"], "최근 90일 대학병원 공고가 없습니다.");
+    listTable("tGen", gen, ["st", "rg", "tp", "tt", "src", "reg", "dl"], "최근 90일 종합병원·공공기관 공고가 없습니다.");
+    listTable("tKwu", kwu, ["st", "rg", "tp", "tt", "reg", "dl"], "최근 90일 학과 취업공지가 없습니다.");
+    const k = S.cfg.sources && S.cfg.sources.kwu_board, u = k && safeUrl(k.url);
+    $("kwuLink").hidden = !u; if (u) $("kwuLink").href = u;
+  }
+
+  // ---------- 7. 전체 목록 ----------
+  function sidoList() { return S.cfg.sidoList || [].concat(...Object.values(GROUPS_DEFAULT)); }
+  function opts(sel, list, allLabel, cur) {
+    sel.innerHTML = `<option value="">${allLabel}</option>` + list.map(v => Array.isArray(v)
+      ? `<option value="${esc(v[0])}">${esc(v[1])}</option>` : `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    sel.value = cur;
+    if (sel.value !== cur) sel.value = "";
+  }
   function buildSelects() {
-    $("fSido").innerHTML = '<option value="">전국</option>' + sidoList().map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
-    $("fOrg").innerHTML = '<option value="">전체</option>' + ORG_TYPES.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    const f = S.f;
+    opts($("fGroup"), Object.keys(groups()).concat([["unk", UNK]]), "전국 (모든 권역)", f.group);
+    const sl = f.group && f.group !== "unk" ? groups()[f.group] || [] : sidoList();
+    opts($("fSido"), f.group === "unk" ? [] : sl, "전국", f.sido);
+    opts($("fOrg"), ORG_TYPES, "전체", f.org);
+    opts($("fSub"), S.cfg.hospitalSubOrder || SUBS, "전체", f.sub);
+    opts($("fField"), FIELDS, "전체", f.field);
+    const srcs = [...new Set(S.jobs.map(r => r.source))];
+    opts($("fSource"), srcs, "전체", f.source);
+    $("fStatus").value = f.status; $("fPay").value = f.pay; $("fSort").value = f.sort; $("fQuery").value = f.q; $("fGrad").checked = f.grad;
   }
-  function buildSggSelect() {
-    const c = count(openJobs().filter(inSido), "sigungu");
-    const keys = Object.keys(c).filter(Boolean).sort((a, b) => a.localeCompare(b, "ko"));
-    $("fSgg").disabled = !S.sido;
-    $("fSgg").innerHTML = '<option value="">' + (S.sido ? "전체" : "시도를 먼저 고르세요") + "</option>" +
-      keys.map(k => `<option value="${esc(k)}">${esc(k)} (${c[k]})</option>`).join("") +
-      (c[""] ? `<option value="-">시군구 미상 (${c[""]})</option>` : "");
-  }
-  function syncControls() {
-    $("fSido").value = S.sido || "";
-    buildSggSelect();
-    $("fSgg").value = S.sgg;
-    $("fOrg").value = S.org;
-    $("fQuery").value = S.q;
-    $("fGrad").checked = S.grad; $("fPay").checked = S.pay; $("fNew").checked = S.isNew;
-    $("fSort").value = S.sort;
-  }
-  function filteredJobs() {
-    const q = S.q.replace(/\s+/g, "").toLowerCase();
-    const rows = openJobs().filter(r =>
-      inSido(r) &&
-      (!S.sgg || (r.sigungu || "-") === S.sgg) &&
-      (!S.org || r.orgType === S.org) &&
-      (!S.grad || r.career === "신입가능") &&
-      (!S.pay || r.payMonthly > 0) &&
-      (!S.isNew || isNew(r)) &&
-      (!q || [r.corp, r.title, r.sido, r.sigungu, r.orgType, r.payText, r.employType, r.source, ...(r.tags || [])]
-        .join("").replace(/\s+/g, "").toLowerCase().includes(q)));
-    const dl = r => (!r.deadline || r.deadline === "상시") ? "9999" : r.deadline;
-    const fresh = r => (r.firstSeen || "") + (r.reg || "");
-    rows.sort((a, b) =>
-      S.sort === "deadline" ? dl(a).localeCompare(dl(b)) || fresh(b).localeCompare(fresh(a)) :
-      S.sort === "pay" ? (b.payMonthly || 0) - (a.payMonthly || 0) || fresh(b).localeCompare(fresh(a)) :
-      fresh(b).localeCompare(fresh(a)));
+  function filtered() {
+    const f = S.f, q = f.q.trim().toLowerCase();
+    let rows = S.jobs.filter(r =>
+      (f.status === "all" || isOpen(r)) &&
+      (!f.group || (f.group === "unk" ? !rg(r) : rg(r) === f.group)) &&
+      (!f.sido || r.sido === f.sido) &&
+      (!f.org || r.orgType === f.org) &&
+      (!f.sub || r.hospitalSub === f.sub) &&
+      (!f.field || r.field === f.field) &&
+      (!f.source || r.source === f.source) &&
+      (!f.grad || r.career === "신입가능") &&
+      (!f.pay || (f.pay === "pub" ? ["annual", "monthly"].includes(payKind(r)) : payKind(r) === f.pay)) &&
+      (!q || [r.title, r.corp, r.sido, r.sigungu, r.orgType, r.hospitalSub, r.field, r.employType, (r.tags || []).join(" ")].join(" ").toLowerCase().includes(q)));
+    const rank = r => ({ annual: 0, monthly: 0, unit: 1 }[payKind(r)] ?? 2);
+    if (f.sort === "latest") rows.sort(byReg);
+    else rows.sort((a, b) => rank(a) - rank(b) || (f.sort === "payDesc" ? (payAnnual(b) || 0) - (payAnnual(a) || 0) : (payAnnual(a) || 0) - (payAnnual(b) || 0)) || byReg(a, b));
     return rows;
   }
-
-  // ---------- 카드 ----------
-  function dday(r) {
-    if (!r.deadline || r.deadline === "상시") return { t: "상시", soon: false };
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.deadline)) return { t: r.deadline, soon: false };
-    const d = days(today(), r.deadline);
-    return { t: d === 0 ? "D-day" : "D-" + d, soon: d <= 7 };
+  function renderAll() {
+    const rows = filtered();
+    $("resultCount").textContent = rows.length.toLocaleString();
+    $("n7").textContent = `${S.jobs.length}건 중 ${rows.length}건`;
+    const arrow = S.f.sort === "payDesc" ? "↓" : S.f.sort === "payAsc" ? "↑" : "↕";
+    const head = `<thead><tr><th>지역</th><th>유형</th><th>병원 세부</th><th>분야</th><th>기관·공고</th><th>경력</th><th>고용</th><th><button class="sortbtn" id="paySort" type="button" aria-label="급여로 정렬">급여 ${arrow}</button></th><th>마감</th><th>출처</th></tr></thead>`;
+    const show = rows.slice(0, S.shown);
+    const body = show.length ? show.map(r => `<tr${isOpen(r) ? "" : ' class="dim"'}><td class="nw">${region(r)}</td><td>${typeCell(r)}</td><td class="nw">${esc(r.hospitalSub || "–")}</td><td class="nw">${esc(r.field || "–")}</td>${titleCell(r)}<td class="nw">${esc(r.career === "신입가능" ? "신입 가능" : r.career || "–")}</td><td class="nw">${esc(r.employType || "–")}</td><td>${payHtml(r)}</td><td class="nw">${isOpen(r) ? dl(r) : `<span class="pill end">마감</span>`}</td><td class="nw dim">${esc(r.source)}</td></tr>`).join("")
+      : `<tr><td colspan="10" class="empty">${S.jobs.length ? "조건에 맞는 공고가 없습니다. 필터를 줄여 보세요." : "아직 수집된 공고가 없습니다."}</td></tr>`;
+    $("tAll").innerHTML = head + `<tbody>${body}</tbody>`;
+    const more = $("allMore");
+    more.hidden = rows.length <= S.shown;
+    more.textContent = `더 보기 (${Math.min(PAGE, rows.length - S.shown)}건 더 / 남은 ${rows.length - S.shown}건)`;
+    $("paySort").onclick = () => { S.f.sort = S.f.sort === "payDesc" ? "payAsc" : "payDesc"; $("fSort").value = S.f.sort; renderAll(); };
+    renderHeader();
   }
-  function linkHtml(u, label) {
-    const s = safeUrl(u);
-    return s ? `<a href="${esc(s)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>` : "<span>링크 없음</span>";
-  }
-  function jobCard(r) {
-    const d = dday(r);
-    let b = "";
-    if (isNew(r)) b += '<span class="badge new">NEW</span>';
-    if (r.career === "신입가능") b += '<span class="badge grad">신입가능</span>';
-    (r.tags || []).forEach(t => { b += `<span class="badge${t === "확인 필요" ? " check" : ""}">${esc(t)}</span>`; });
-    const dlText = r.deadline && r.deadline !== "상시" ? " · 마감 " + esc(r.deadline.slice(2).replace(/-/g, ".")) : "";
-    return `<article class="job">
-      <div class="job-head"><div>
-        <p class="corp">${esc(r.corp)}</p>
-        <p class="title">${esc(r.title)}</p>
-      </div><span class="dday${d.soon ? " soon" : ""}">${esc(d.t)}</span></div>
-      <p class="meta"><span>📍 ${esc([r.sido, r.sigungu].filter(Boolean).join(" ") || "지역 미상")}</span>
-        <span>${esc(r.orgType || "유형 미분류")}</span>
-        <span>${esc(r.career || "미기재")}${r.employType ? " · " + esc(r.employType) : ""}</span>
-        <span class="pay">${esc(r.payText || "급여 미기재")}</span></p>
-      ${b ? `<div class="badges">${b}</div>` : ""}
-      <div class="job-foot"><span>${esc(r.source)}${r.reg ? " · 등록 " + esc(r.reg.slice(5).replace("-", ".")) : ""}${dlText}</span>${linkHtml(r.url, "원문 보기")}</div>
-    </article>`;
-  }
-  function postCard(p) {
-    return `<article class="job">
-      <p class="corp">${esc(p.board || p.source)}</p>
-      <p class="title">${esc(p.title)}</p>
-      <div class="badges">${isNew(p) ? '<span class="badge new">NEW</span>' : ""}${p.sido ? `<span class="badge">📍 ${esc(p.sido)}</span>` : '<span class="badge unk">지역 미상</span>'}</div>
-      <div class="job-foot"><span>${esc(p.source)} · ${esc(p.date || "")}</span>${linkHtml(p.url, "글 보기")}</div>
-    </article>`;
+  function applyFilter(f) {
+    S.f = { ...FDEF, ...f };
+    S.shown = PAGE;
+    buildSelects();
+    renderAll();
+    $("s7").scrollIntoView({ block: "start" });
   }
 
-  // ---------- 탭별 그리기 ----------
-  function renderJobs() {
-    renderSggBars(); renderOrgBars();
-    const rows = filteredJobs();
-    $("resultCount").textContent = rows.length;
-    const noSource = !jobSourceReady();
-    $("jobList").innerHTML = rows.length ? rows.slice(0, S.shown).map(jobCard).join("") :
-      noSource ? '<div class="empty">아직 채용 공고 출처(고용24·공공기관 API)가 연결되지 않았습니다.<br>그동안 「광주여대 공지」·「카페·게시판」 탭을 확인하세요.</div>' :
-      '<div class="empty">조건에 맞는 모집중 공고가 없습니다.<br>시도를 「전국」으로 바꾸거나 필터를 초기화해 보세요.</div>';
-    const left = rows.length - S.shown;
-    $("jobMore").hidden = left <= 0;
-    $("jobMore").textContent = `${Math.min(left, PAGE)}건 더 보기 (남은 ${left}건)`;
+  // ---------- 8. 카페 ----------
+  function renderCafe() {
+    const rows = S.posts.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    $("n8").textContent = rows.length + "건";
+    $("tCafe").innerHTML = `<thead><tr><th>날짜</th><th>지역</th><th>제목</th><th>카페</th></tr></thead><tbody>` + (rows.length
+      ? rows.map(p => `<tr><td class="nw">${md(p.date)}</td><td class="nw">${region(p)}</td>${titleCell({ ...p, corp: "" }, false)}<td class="nw dim">${esc(p.board || p.source)}</td></tr>`).join("")
+      : `<tr><td colspan="4" class="empty">${(S.meta && (S.meta.sources || []).some(s => s.window === "posts" && s.ok)) ? "최근 카페 구인 글이 없습니다." : "네이버 검색 API가 연결되면 카페 구인 글이 여기에 나옵니다."}</td></tr>`) + `</tbody>`;
   }
-  function renderPosts() {
-    const q = S.pq.replace(/\s+/g, "").toLowerCase();
-    const rows = S.posts.filter(p => p.source !== KWU &&
-      (!S.sido || p.sido === S.sido || (S.pUnknown && !p.sido)) &&
-      (!q || (p.title + (p.board || "")).replace(/\s+/g, "").toLowerCase().includes(q)));
-    $("postList").innerHTML = rows.length ? rows.map(postCard).join("") :
-      '<div class="empty">' + (S.posts.some(p => p.source !== KWU) ? "조건에 맞는 글이 없습니다." : "아직 수집된 카페 글이 없습니다.<br>「출처 상태」 탭에서 네이버 카페 연결 여부를 확인하세요.") + "</div>";
+
+  // ---------- 9. 직접 확인 ----------
+  function renderLinkOnly() {
+    const lo = S.cfg.hospitalsLinkOnly || {};
+    const withL = (lo.withLink || []).concat(S.cfg.linkOnly || []).filter(x => safeUrl(x.url));
+    const without = (lo.withoutLink || []).concat((S.cfg.linkOnly || []).filter(x => !safeUrl(x.url)));
+    const pending = (S.cfg.hospitalBoards || []).filter(b => !(b.listUrl || "").trim());
+    const item = x => `<div class="lo"><div><b>${esc(x.name)}</b>${x.sido ? ` <span class="dim">${esc(x.sido)}</span>` : ""}<small>${esc(x.reason || x.status || "")}</small></div>${safeUrl(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">바로가기 ↗</a>` : ""}</div>`;
+    let h = "";
+    if (withL.length) h += `<h3 class="grp">링크 있음 (${withL.length})</h3><div class="links">${withL.map(item).join("")}</div>`;
+    if (without.length) h += `<h3 class="grp">링크 없음 (${without.length})</h3><div class="links">${without.map(item).join("")}</div>`;
+    if (pending.length) h += `<h3 class="grp">채용 게시판 주소 확인 중 (${pending.length})</h3><p class="hint">학과에서 공식 주소를 확인하면 6시간마다 자동 수집합니다. 그 전에는 병원 홈페이지 채용 메뉴를 직접 확인하세요.</p><p style="margin:0;font-size:14px">${pending.map(b => `${esc(b.name)}<span class="dim">(${esc(b.sido || "")})</span>`).join(" · ")}</p>`;
+    $("linkOnly").innerHTML = h || `<p class="empty">직접 확인이 필요한 곳이 없습니다.</p>`;
   }
-  function renderKwu() {
-    const sc = (S.cfg.sources || {}).kwu_board || {};
-    if (sc.name) $("kwuTitle").textContent = sc.name;
-    const u = safeUrl(sc.url);
-    $("kwuLink").hidden = !u;
-    if (u) $("kwuLink").href = u;
-    const rows = S.posts.filter(p => p.source === KWU);
-    $("kwuList").innerHTML = rows.length ? rows.map(postCard).join("") :
-      '<div class="empty">아직 수집된 학과 공지가 없습니다.<br>「출처 상태」 탭에서 학과 게시판 연결 여부를 확인하세요.</div>';
-  }
+
+  // ---------- 10. 출처 상태 ----------
   function renderStatus() {
     const m = S.meta;
-    const kw = S.cfg.searchKeywords;
-    if (kw && kw.length) $("kwList").textContent = kw.join(" · ");
-    if (!m) { $("stBody").innerHTML = '<tr><td colspan="4">수집 기록(meta.json)을 읽지 못했습니다.</td></tr>'; }
-    else {
-      $("lastRun").textContent = "마지막 수집 " + hhmm(m.lastRun) + " (" + ago(m.lastRun) + ")";
-      $("stBody").innerHTML = (m.sources || []).map(s => {
-        const label = s.status || (s.ok ? "성공" : (String(s.error || "").startsWith("미설정") ? "미설정" : "실패"));
-        const row = `<tr class="${s.error ? "has-err" : ""}"><td>${esc(s.name)}</td><td><span class="pill ${s.ok ? "ok" : "bad"}">${esc(label)}</span></td>` +
-          `<td class="r">${esc(s.count ?? 0)}</td><td class="r">${esc(hhmm(s.checkedAt))}</td></tr>`;
-        return row + (s.error ? `<tr class="errline"><td colspan="4">${esc(s.error)}</td></tr>` : "");
-      }).join("");
-      const notes = (m.notes || []).concat(m.note ? [m.note] : []);
-      $("stNotes").innerHTML = notes.map(n => `<p class="hint" style="margin:8px 0 0">· ${esc(n)}</p>`).join("");
-    }
-    const lo = S.cfg.linkOnly || [];
-    $("linkOnly").innerHTML = lo.length ? lo.map(x => {
-      const u = safeUrl(x.url);
-      return `<div class="lo"><div><b>${esc(x.name)}</b><small>${esc(x.reason || "")}</small></div>` +
-        (u ? `<a class="go" href="${esc(u)}" target="_blank" rel="noopener noreferrer">바로가기 ↗</a>` : "") + "</div>";
-    }).join("") : '<p class="hint">없음</p>';
-  }
-  function renderAll() {
-    renderHeader(); renderSidos(); syncControls();
-    renderJobs(); renderPosts(); renderKwu(); renderStatus();
+    $("lastRun").textContent = m ? `마지막 수집: ${hhmm(m.lastRun)} (한국 시간)` : "수집 기록을 불러오지 못했습니다.";
+    const rows = (m && m.sources) || [];
+    $("tStatus").innerHTML = `<thead><tr><th>출처</th><th>상태</th><th class="r">건수</th><th>마지막 확인</th><th>다음 실행</th></tr></thead><tbody>` + rows.map(s => {
+      const cls = s.ok ? "ok" : "bad";
+      const every = s.everyHours ? `<span class="dim"> · ${s.everyHours}시간마다</span>` : "";
+      return `<tr class="${s.error ? "has-err" : ""}"><td><b>${esc(s.name)}</b>${every}</td><td><span class="pill ${cls}">${esc(s.status)}</span></td><td class="r">${s.count ?? 0}</td><td class="nw">${hhmm(s.checkedAt)}</td><td class="nw">${s.nextRunAt ? hhmm(s.nextRunAt) : "–"}</td></tr>` +
+        (s.error ? `<tr class="errline"><td colspan="5">${esc(s.error)}</td></tr>` : "");
+    }).join("") + `</tbody>`;
+    $("stNotes").innerHTML = ((m && m.notes) || []).map(n => `<p class="hint" style="margin:8px 0 0">· ${esc(n)}</p>`).join("");
   }
 
-  // ---------- 탭 ----------
-  function showTab(name, push) {
-    if (!TABS.includes(name)) name = "jobs";
-    S.tab = name;
-    document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
-    TABS.forEach(t => { $("tab-" + t).hidden = t !== name; });
-    $("sidoBox").hidden = !(name === "jobs" || name === "posts");
-    if (push && history.replaceState) history.replaceState(null, "", name === "jobs" ? location.pathname : "#" + name);
+  function renderStatic() {
+    $("refMin").textContent = S.cfg.refreshMinutes || 10;
+    if (S.cfg.siteTitle) { $("siteTitle").textContent = S.cfg.siteTitle; }
+    if (S.cfg.operator) { $("op").textContent = S.cfg.operator; $("opLine").textContent = "운영: " + S.cfg.operator; }
+    const G = groups();
+    $("tGroups").innerHTML = `<thead><tr><th>권역</th><th>시도</th></tr></thead><tbody>` + Object.keys(G).map(g => `<tr><td class="nw"><b>${esc(g)}</b></td><td>${G[g].map(esc).join(", ")}</td></tr>`).join("") +
+      `<tr><td class="nw"><i class="unk">${UNK}</i></td><td class="dim">주소가 없고 기관-지역 사전에도 없는 공고</td></tr></tbody>`;
+  }
+  function renderEverything() {
+    renderStatic(); renderHeat(); renderFields(); render90(); buildSelects(); renderAll(); renderCafe(); renderLinkOnly(); renderStatus();
   }
 
   // ---------- 이벤트 ----------
-  function setSido(s) { S.sido = s || null; S.sgg = ""; S.sggAll = false; S.shown = PAGE; renderSidos(); syncControls(); renderJobs(); renderPosts(); }
   function bind() {
-    document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab, true)));
-    window.addEventListener("hashchange", () => showTab(location.hash.slice(1) || "jobs", false));
-    $("sidos").addEventListener("click", e => { const b = e.target.closest(".sido"); if (b) setSido(b.dataset.sido); });
-    $("barsSgg").addEventListener("click", e => {
-      const b = e.target.closest(".bar"); if (!b) return;
-      const k = b.dataset.key;
-      if (k.startsWith("sido:")) { setSido(k.slice(5)); return; }
-      S.sgg = S.sgg === k ? "" : k; S.shown = PAGE;
-      syncControls(); renderJobs();
-      if (S.sgg) $("filterBox").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.addEventListener("click", e => {
+      const lg = e.target.closest(".lg");
+      if (lg) { applyFilter(lg.dataset.org ? { org: lg.dataset.org } : {}); return; }
+      const b = e.target.closest("[data-f]");
+      if (b && !b.disabled) {
+        const f = JSON.parse(b.dataset.f);
+        applyFilter(f);
+      }
     });
-    $("sggMore").addEventListener("click", () => { S.sggAll = !S.sggAll; renderSggBars(); });
-    $("barsOrg").addEventListener("click", e => {
-      const b = e.target.closest(".bar"); if (!b) return;
-      S.org = S.org === b.dataset.key ? "" : b.dataset.key; S.shown = PAGE;
-      syncControls(); renderJobs();
-      if (S.org) $("filterBox").scrollIntoView({ behavior: "smooth", block: "start" });
+    const on = (id, key, ev = "change", val = el => el.value) => $(id).addEventListener(ev, e => {
+      S.f[key] = val(e.target); S.shown = PAGE;
+      if (key === "group") { S.f.sido = ""; buildSelects(); }
+      if (key === "sido" && S.f.sido) { S.f.group = groupOf(S.f.sido) || ""; buildSelects(); }
+      renderAll();
     });
-    $("fSido").addEventListener("change", e => setSido(e.target.value));
-    $("fSgg").addEventListener("change", e => { S.sgg = e.target.value; S.shown = PAGE; renderJobs(); });
-    $("fOrg").addEventListener("change", e => { S.org = e.target.value; S.shown = PAGE; renderJobs(); });
-    $("fSort").addEventListener("change", e => { S.sort = e.target.value; renderJobs(); });
-    $("fQuery").addEventListener("input", e => { S.q = e.target.value; S.shown = PAGE; renderJobs(); });
-    $("fGrad").addEventListener("change", e => { S.grad = e.target.checked; S.shown = PAGE; renderJobs(); });
-    $("fPay").addEventListener("change", e => { S.pay = e.target.checked; S.shown = PAGE; renderJobs(); });
-    $("fNew").addEventListener("change", e => { S.isNew = e.target.checked; S.shown = PAGE; renderJobs(); });
-    $("jobMore").addEventListener("click", () => { S.shown += PAGE; renderJobs(); });
-    $("btnReset").addEventListener("click", () => {
-      Object.assign(S, { sgg: "", org: "", q: "", grad: false, pay: false, isNew: false, sort: "latest", shown: PAGE });
-      syncControls(); renderJobs();
-    });
-    $("pQuery").addEventListener("input", e => { S.pq = e.target.value; renderPosts(); });
-    $("pUnknown").addEventListener("change", e => { S.pUnknown = e.target.checked; renderPosts(); });
+    on("fStatus", "status"); on("fGroup", "group"); on("fSido", "sido"); on("fOrg", "org"); on("fSub", "sub"); on("fField", "field");
+    on("fSource", "source"); on("fPay", "pay"); on("fSort", "sort"); on("fQuery", "q", "input"); on("fGrad", "grad", "change", el => el.checked);
+    $("btnReset").addEventListener("click", () => { S.f = { ...FDEF }; S.shown = PAGE; buildSelects(); renderAll(); });
+    $("allMore").addEventListener("click", () => { S.shown += PAGE; renderAll(); });
   }
 
   // ---------- 불러오기 (10분마다 다시) ----------
@@ -664,40 +689,29 @@
         getJSON("data/jobs.json"),
         getJSON("data/posts.json").catch(() => ({ rows: [] }))
       ]);
-      const first = !S.loaded;
       S.cfg = cfg || {}; S.meta = meta;
       S.jobs = Array.isArray(jobs.rows) ? jobs.rows : [];
-      S.posts = Array.isArray(posts.rows) ? posts.rows : [];
+      S.posts = (Array.isArray(posts.rows) ? posts.rows : []).filter(p => p.source !== "학과 게시판"); // v1 학과 글은 jobs 로 옮김
       S.updated = jobs.updated;
-      if (first) {
-        buildSelects();
-        S.meta = meta; S.jobs = Array.isArray(jobs.rows) ? jobs.rows : [];
-        if (!location.hash && !jobSourceReady()) showTab("kwu", false);
-        const d = S.cfg.defaultSido;
-        S.sido = d && sidoList().includes(d) ? d : null;
-      }
       S.loaded = true;
       $("loadError").hidden = true;
       const note = jobs.note || posts.note;
       $("sampleNote").hidden = !note;
       $("sampleNote").textContent = note ? "※ " + note : "";
-      renderAll();
+      renderEverything();
     } catch (err) {
-      if (!S.loaded) { buildSelects(); renderStatus(); $("ago").textContent = "자료 없음"; }
+      if (!S.loaded) { renderStatic(); renderStatus(); $("ago").textContent = "자료 없음"; }
       showError(err && err.message ? err.message : String(err));
     }
   }
 
   bind();
-  showTab(location.hash.slice(1) || "jobs", false);
-  // 첫 로드 뒤 config.refreshMinutes(기본 10분)마다 새로고침 없이 다시 읽음
   load().then(() => {
     const m = Math.max(1, Number(S.cfg.refreshMinutes) || 10);
     setInterval(load, m * 60000);
   });
   setInterval(updateAgo, 60000);
   document.addEventListener("visibilitychange", () => {
-    // 휴대폰에서 다른 앱 갔다가 돌아오면 오래된 자료면 바로 다시 읽음
     const stamp = S.meta && Date.parse(S.meta.lastRun);
     if (!document.hidden && stamp && Date.now() - stamp > 70 * 60000) load();
   });

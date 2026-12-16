@@ -22,7 +22,7 @@ def to_job(cfg: dict, *, job_id: str, corp: str, title: str, address: str, caree
            pay: str = "", reg: str = "", deadline: str = "", url: str = "") -> dict:
     """명세의 응답 항목을 이 함수의 인자에 연결만 하면 된다."""
     return make_job(source=NAME, rid=f"work24-{job_id}", corp=corp, title=title, address=address, cfg=cfg,
-                    career_text=career, employ_type=employ, pay_text=pay, reg=reg, deadline=deadline, url=url)
+                    career_text=career, employ_type=employ, pay_text=pay, reg=reg, deadline=deadline, url=url, window="current")
 
 
 def fetch(cfg: dict) -> dict:

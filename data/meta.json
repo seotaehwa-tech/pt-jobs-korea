@@ -1,45 +1,103 @@
 {
- "lastRun": "2026-12-16T08:27:08+09:00",
+ "lastRun": "2026-12-16T09:02:07+09:00",
  "sources": [
   {
+   "key": "work24",
    "name": "고용24",
    "ok": false,
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 WORK24_API_KEY 없음",
-   "checkedAt": "2026-12-16T08:27:08+09:00"
+   "checkedAt": "2026-12-16T09:02:07+09:00",
+   "window": "current",
+   "everyHours": 1,
+   "lastSuccessAt": null,
+   "nextRunAt": "2026-12-16T10:02:07+09:00"
   },
   {
-   "name": "공공기관 API",
+   "key": "alio",
+   "name": "잡알리오",
    "ok": false,
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 DATA_GO_KR_KEY 없음",
-   "checkedAt": "2026-12-16T08:27:08+09:00"
+   "checkedAt": "2026-12-16T09:02:07+09:00",
+   "window": "90d",
+   "everyHours": 6,
+   "lastSuccessAt": null,
+   "nextRunAt": "2026-12-16T15:02:07+09:00"
   },
   {
+   "key": "gj_public",
+   "name": "지역 공공일자리",
+   "ok": false,
+   "status": "미설정",
+   "count": 0,
+   "error": "미설정: 인증키 DATA_GO_KR_KEY 없음",
+   "checkedAt": "2026-12-16T09:02:07+09:00",
+   "window": "90d",
+   "everyHours": 6,
+   "lastSuccessAt": null,
+   "nextRunAt": "2026-12-16T15:02:07+09:00"
+  },
+  {
+   "key": "cleaneye",
+   "name": "클린아이",
+   "ok": false,
+   "status": "미설정",
+   "count": 0,
+   "error": "미설정: config 에서 꺼 둠 (enabled=false)",
+   "checkedAt": "2026-12-16T09:02:07+09:00",
+   "window": "90d",
+   "everyHours": 6,
+   "lastSuccessAt": null,
+   "nextRunAt": null
+  },
+  {
+   "key": "hospital_boards",
+   "name": "병원 채용 사이트",
+   "ok": false,
+   "status": "미설정",
+   "count": 0,
+   "error": "미설정: hospitalBoards 의 listUrl(공식 채용 게시판 주소) 확인 필요",
+   "checkedAt": "2026-12-16T09:02:07+09:00",
+   "window": "90d",
+   "everyHours": 6,
+   "lastSuccessAt": null,
+   "nextRunAt": "2026-12-16T15:02:07+09:00"
+  },
+  {
+   "key": "kwu_board",
+   "name": "광주여대 취업공지",
+   "ok": true,
+   "status": "성공",
+   "count": 20,
+   "error": null,
+   "checkedAt": "2026-12-16T09:02:07+09:00",
+   "window": "90d",
+   "everyHours": 1,
+   "lastSuccessAt": "2026-12-16T09:02:07+09:00",
+   "nextRunAt": "2026-12-16T10:02:07+09:00"
+  },
+  {
+   "key": "naver_cafe",
    "name": "네이버 카페",
    "ok": false,
    "status": "미설정",
    "count": 0,
    "error": "미설정: NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 없음",
-   "checkedAt": "2026-12-16T08:27:08+09:00"
-  },
-  {
-   "name": "학과 게시판",
-   "ok": true,
-   "status": "성공",
-   "count": 20,
-   "error": null,
-   "checkedAt": "2026-12-16T08:27:08+09:00"
+   "checkedAt": "2026-12-16T09:02:07+09:00",
+   "window": "posts",
+   "everyHours": 1,
+   "lastSuccessAt": null,
+   "nextRunAt": "2026-12-16T10:02:07+09:00"
   }
  ],
  "totals": {
-  "jobs": 0,
-  "posts": 20,
-  "closed": 0
+  "jobs": 20,
+  "posts": 0,
+  "closed": 0,
+  "kwu": 20
  },
- "notes": [
-  "기관명 사전으로 지역 추정 18건, 지역 미상 게시글 2건"
- ]
+ "notes": []
 }

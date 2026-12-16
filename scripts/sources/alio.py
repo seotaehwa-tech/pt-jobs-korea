@@ -10,7 +10,7 @@ import os
 
 from ._common import NotConfigured, has_pt_keyword, make_job
 
-NAME = "공공기관 API"
+NAME = "잡알리오"
 SPEC: dict = {"url": ""}  # 명세 받은 뒤 채움
 
 
@@ -19,7 +19,7 @@ def to_job(cfg: dict, *, job_id: str, corp: str, title: str, address: str, caree
     tags = [] if has_pt_keyword(title, cfg) else ["확인 필요"]
     return make_job(source=NAME, rid=f"alio-{job_id}", corp=corp, title=title, address=address, cfg=cfg,
                     career_text=career, employ_type=employ, pay_text=pay, reg=reg, deadline=deadline, url=url,
-                    extra_text=field, extra_tags=tags)
+                    extra_text=field, extra_tags=tags, window="90d")
 
 
 def fetch(cfg: dict) -> dict:

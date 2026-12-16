@@ -4,6 +4,8 @@ on:
   schedule:
     # 매시 17분(UTC 기준, 한국 시간도 매시 17분). 정각은 GitHub가 붐벼 늦어질 수 있어 피함
     - cron: "17 * * * *"
+    # 출처별 주기는 config.json sources.*.everyHours 로 정함 (1시간 / 6시간).
+    # 6시간 출처(공공기관·병원 사이트)는 collect.py 가 마지막 성공 뒤 6시간이 안 됐으면 건너뜀.
   workflow_dispatch:
 
 permissions:
@@ -18,14 +20,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5  # Node 24 대응 버전
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6  # Node 24 대응 버전
         with:
           python-version: "3.12"
 
       - name: 필요한 도구 설치
         run: pip install requests
+
+      - name: 분류 규칙 점검 (실패하면 저장하지 않음)
+        run: python -m unittest tests/test_classify.py
 
       - name: 공고 수집
         env:
@@ -44,5 +49,6 @@ jobs:
             echo "바뀐 공고가 없습니다."
           else
             git commit -m "공고 자동 수집 ($(TZ=Asia/Seoul date '+%F %H:%M'))"
+            git pull --rebase -X theirs || true
             git push
           fi

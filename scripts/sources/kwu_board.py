@@ -17,6 +17,11 @@ config.json sources.kwu_board
   - User-Agent 에 사이트 이름을 밝힘
   - 한 번 실행에 목록 1페이지(또는 RSS 1개)만 요청 → 1시간에 1번
   - 제목·날짜·링크만 저장 (본문·작성자 저장 안 함)
+
+v2: 글을 jobs.json 공고로 넣는다 (source="광주여대 취업공지", window="90d", CLAUDE.md 3-1)
+  corp = 제목 맨 앞 [기관명], 지역 = config orgRegions 사전, 마감일 = 제목의 "~12/31" 등, 없으면 "확인 필요".
+  제목에 물리치료 단어가 없는 글(예: 트레이너 채용)은 버리지 않고 '확인 필요' 태그.
+  id 는 v1 게시글 id 와 같게 만들어 '처음 본 시각'이 이어진다.
 """
 from __future__ import annotations
 
@@ -27,9 +32,11 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 from urllib.robotparser import RobotFileParser
 
-from ._common import USER_AGENT, NotConfigured, has_pt_keyword, is_placeholder, make_post
+from ._common import (USER_AGENT, NotConfigured, clean_title, has_pt_keyword, is_placeholder, make_job, org_bracket,
+                      region_from_org, short_hash)
 
-NAME = "학과 게시판"
+NAME = "광주여대 취업공지"
+DEADLINE_RE = re.compile(r"(?:~|마감\s*:?\s*)\s*(\d{4}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}[./]\d{1,2}|\d{1,2}월\s*\d{1,2}일)")
 DATE_RE = re.compile(r"(?<!\d)(\d{4}[-./]\d{1,2}[-./]\d{1,2}|\d{2}[-./]\d{1,2}[-./]\d{1,2})(?!\d)")
 
 
@@ -176,10 +183,23 @@ def fetch(cfg: dict) -> dict:
     if not items:
         raise ValueError("게시판에서 글 목록을 찾지 못함 — 게시판 모양이 바뀌었거나 주소가 목록 페이지가 아님")
 
-    posts = []
+    jobs = []
     for title, link, dtext in items[:limit]:
         if sc.get("requireKeyword") and not has_pt_keyword(title, cfg):
             continue
-        posts.append(make_post(source=NAME, id_prefix="kwu", board=board, title=title,
-                               url=link or url, cfg=cfg, date_text=dtext))
-    return {"jobs": [], "posts": posts}
+        jobs.append(to_job(cfg, title, link or url, dtext, window=sc.get("window", "90d")))
+    return {"jobs": jobs, "posts": []}
+
+
+def to_job(cfg: dict, title: str, link: str, dtext: str, *, source: str = NAME, id_prefix: str = "kwu",
+           window: str = "90d", sido: str | None = None) -> dict:
+    """게시판 글 한 줄 → 공고 한 건. 병원 채용 게시판(hospital_boards)도 같이 쓴다."""
+    full = clean_title(title)
+    corp = org_bracket(full)
+    rest = re.sub(r"^\s*[\[【][^\]】]+[\]】]\s*", "", full) if corp else full
+    m = DEADLINE_RE.search(full)
+    tags = [] if has_pt_keyword(full, cfg) else ["확인 필요"]
+    return make_job(source=source, rid=f"{id_prefix}-{short_hash(link or '', full)}", corp=corp, title=rest or full,
+                    address="", cfg=cfg, reg=dtext, deadline=m.group(1) if m else "", url=link, extra_tags=tags,
+                    window=window, sido=sido or region_from_org(corp, cfg), deadline_default="확인 필요",
+                    closed="마감" in re.sub(r"마감\s*[:~]?\s*\d.*", "", full))
