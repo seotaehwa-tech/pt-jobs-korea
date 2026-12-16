@@ -477,11 +477,13 @@
     {
       "name": "광주보훈병원",
       "sido": "광주",
-      "listUrl": "",
+      "listUrl": "https://www.bohun.or.kr/gwangju/na/ntt/selectNttList.do?mi=32890&bbsId=1158",
       "parser": "table",
-      "status": "점검 완료 — 교수님 확인 전 (2026-12-16)",
+      "status": "수집 중 — 교수님 확인(2026-12-16)",
       "candidateUrl": "https://www.bohun.or.kr/gwangju/na/ntt/selectNttList.do?mi=32890&bbsId=1158",
-      "candidateNote": "2026-12-16 점검: robots 허용, 로그인 불필요, 일반 HTML 표(10건/쪽) → 자동 수집 가능. 글 링크는 자바스크립트라 목록 주소로 연결"
+      "candidateNote": "2026-12-16 점검: robots 허용, 로그인 불필요, 일반 HTML 표(10건/쪽) → 자동 수집 가능. 글 링크는 자바스크립트라 목록 주소로 연결. 6쪽(약 60건·2달) 읽음, 합격자·결과 발표 글은 제외",
+      "pages": 6,
+      "pageParam": "currPage"
     },
     {
       "name": "호남권역재활병원",

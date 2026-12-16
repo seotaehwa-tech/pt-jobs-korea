@@ -8,7 +8,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from sources import gj_public, naver_cafe  # noqa: E402
+from sources import gj_public, hospital_boards, naver_cafe  # noqa: E402
 from sources._common import NotConfigured  # noqa: E402
 
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -147,6 +147,22 @@ class KeyHintTest(unittest.TestCase):
             k, h = data_go_kr_key()
             self.assertEqual(k, "abc+def==")      # Encoding 키 → Decoding 키
             self.assertIn("정상", h)
+
+
+class HospitalBoardTest(unittest.TestCase):
+    def test_keep_title(self):
+        k = hospital_boards.keep_title
+        self.assertEqual(k("[광주보훈병원] 계약직 보건직(물리치료사) 직원 채용", CFG), (True, False))
+        self.assertEqual(k("[광주보훈병원] 계약직 보건직(물리치료사) 직원 채용 최종 합격자 발표", CFG), (False, False))
+        self.assertEqual(k("[광주보훈병원] 계약직 보건직(방사선사), 기능직(간호조무사) 직원 채용 공고", CFG), (False, False))
+        self.assertEqual(k("[OO병원] 보건직 직원 채용 공고", CFG), (True, True))
+        self.assertEqual(k("[광주보훈병원] 업무지원직(급식_취사원) 직원 채용", CFG), (False, False))
+
+    def test_pages(self):
+        b = {"listUrl": "https://x.or.kr/l.do?mi=1&bbsId=2", "pages": 3, "pageParam": "currPage"}
+        self.assertEqual(hospital_boards.board_pages(b),
+                         ["https://x.or.kr/l.do?mi=1&bbsId=2", "https://x.or.kr/l.do?mi=1&bbsId=2&currPage=2",
+                          "https://x.or.kr/l.do?mi=1&bbsId=2&currPage=3"])
 
 
 if __name__ == "__main__":

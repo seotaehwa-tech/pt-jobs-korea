@@ -15,10 +15,33 @@ from __future__ import annotations
 import time
 
 from ._common import NotConfigured, has_pt_keyword, short_hash
-from .kwu_board import _get, check_robots, parse_board_html, to_job
+from .kwu_board import _get, check_robots, parse_board_html, set_query, to_job
 
 NAME = "병원 채용 사이트"
 MIXED_WORDS = ("보건직", "의료기사", "보건의료직", "의료기술직")
+# 채용 '결과' 안내 글은 공고가 아니므로 버린다
+RESULT_WORDS = ("합격자", "결과 발표", "결과발표", "서류전형 결과", "면접전형 안내", "후보자 등록", "채용 취소", "결과 안내")
+# '보건직(방사선사)'처럼 다른 직종만 적힌 통합 공고는 물리치료사 모집이 아님
+OTHER_JOBS = ("방사선사", "임상병리사", "작업치료사", "치과위생사", "간호", "약사", "영양사", "의무기록", "응급구조사",
+              "언어재활사", "언어치료사")
+
+
+def keep_title(title: str, cfg: dict) -> tuple[bool, bool]:
+    """(남길지, 확인 필요인지)."""
+    if any(w in title for w in RESULT_WORDS):
+        return False, False
+    if has_pt_keyword(title, cfg):
+        return True, False
+    if any(w in title for w in MIXED_WORDS) and not any(w in title for w in OTHER_JOBS):
+        return True, True
+    return False, False
+
+
+def board_pages(b: dict) -> list[str]:
+    """listUrl 과 그 다음 쪽 주소들 (config: pages 최대 9, pageParam 기본 'page')."""
+    url = b["listUrl"].strip()
+    n = max(1, min(int(b.get("pages", 1) or 1), 9))
+    return [url] + [set_query(url, **{b.get("pageParam") or "page": k}) for k in range(2, n + 1)]
 FAILED: list[str] = []  # collect.py 가 meta 메모에 씀
 
 
@@ -32,20 +55,28 @@ def fetch(cfg: dict) -> dict:
         if i:
             time.sleep(1.2)
         url = b["listUrl"].strip()
+        items = []
         try:
             check_robots(url)
-            res = _get(url)
-            res.raise_for_status()
-            if not res.encoding or res.encoding.lower() == "iso-8859-1":
-                res.encoding = res.apparent_encoding or "utf-8"
-            items = parse_board_html(res.text, url)
-            if not items:
-                raise ValueError("글 목록을 찾지 못함 (JS 화면·로그인 필요 가능)")
+            for k, page_url in enumerate(board_pages(b)):
+                if k:
+                    time.sleep(1.2)
+                res = _get(page_url)
+                res.raise_for_status()
+                if not res.encoding or res.encoding.lower() == "iso-8859-1":
+                    res.encoding = res.apparent_encoding or "utf-8"
+                got = parse_board_html(res.text, url)
+                if not got:
+                    if k == 0:
+                        raise ValueError("글 목록을 찾지 못함 (JS 화면·로그인 필요 가능)")
+                    break
+                items += got
         except Exception as e:  # 병원 하나가 실패해도 계속
             FAILED.append(f"{b['name']}: {type(e).__name__}: {e}"[:160])
             continue
-        for title, link, dtext in items[:30]:
-            if not has_pt_keyword(title, cfg) and not any(w in title for w in MIXED_WORDS):
+        for title, link, dtext in items:
+            keep, _check = keep_title(title, cfg)
+            if not keep:
                 continue
             t = title if title.lstrip().startswith("[") else f"[{b['name']}] {title}"
             jobs.append(to_job(cfg, t, link or url, dtext, source=NAME,
