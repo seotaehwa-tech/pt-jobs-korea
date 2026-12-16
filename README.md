@@ -203,7 +203,7 @@ python scripts/collect.py --out tests/out
 
 분류 규칙·잡알리오 모듈 점검:
 ```bash
-python -m unittest tests/test_classify.py tests/test_alio.py -v
+python -m unittest tests/test_classify.py tests/test_alio.py tests/test_sources_v2.py -v
 ```
 
 가짜 공고 80건으로 화면 확인 (`tests/out/site` 폴더에 만들어짐):

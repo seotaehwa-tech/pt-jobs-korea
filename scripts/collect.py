@@ -185,6 +185,8 @@ def main(argv=None) -> int:
     old_hist = load_json(data_dir / "history" / f"{now:%Y-%m}.json", {})
     for r in old_hist.get("jobs", []) + old_hist.get("posts", []):
         seen_at.setdefault(r["id"], r.get("firstSeen"))
+    # 네이버 카페 검색 응답에는 작성일이 없어 date 를 '처음 수집한 날'로 둔다 → 다음 실행에서도 그 날짜 유지
+    post_date = {r["id"]: r.get("date") for r in old_hist.get("posts", []) + prev_posts if r.get("date")}
 
     prev_meta = {m.get("key") or m.get("name"): m for m in load_json(data_dir / "meta.json", {}).get("sources", [])}
     statuses, jobs, posts, notes = [], [], [], []
@@ -247,6 +249,8 @@ def main(argv=None) -> int:
         notes.append(f"중복 합침: 공고 {dj}건, 게시글 {dp}건")
     for r in jobs + posts:
         r["firstSeen"] = seen_at.get(r["id"]) or r.get("firstSeen") or stamp
+    for r in posts:
+        r["date"] = post_date.get(r["id"]) or r.get("date")
     for r in jobs:  # 마감 판정 다시 (직전 결과를 유지한 경우 포함)
         if re.match(r"\d{4}-\d{2}-\d{2}$", r.get("deadline") or "") and r["deadline"] < today:
             r["status"] = "마감"

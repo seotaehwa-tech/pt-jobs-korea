@@ -40,3 +40,11 @@
   2026-12-16 공식 명세(Swagger) 확인: `https://apis.data.go.kr/1051000/recruitment/list`, 응답 `resultCode·totalCount·result[]`.
   최근 90일(공고 시작일 기준)을 100건씩 받아, 제목·NCS·신청자격에 물리치료 단어가 있거나 병원의 '보건·의료' 통합 공고만 남깁니다.
   국립대병원·국립중앙의료원·보훈병원 등 공공기관 병원 공고가 여기로 들어옵니다.
+- **지역 공공일자리(전남광주통합특별시)** — 공공데이터포털 식별자 15143368, 이용허락범위 제한 없음.
+  2026-12-16 공식 명세(Swagger) 확인: `https://apis.data.go.kr/6460000/jnGovjobInfo` 의 `/getGovjobList`(목록·제목/내용 검색), `/getGovjobInfo`(상세). 응답 XML.
+  제목 검색(물리치료사·물리치료·재활치료사·도수치료)에 걸린 공고는 그대로, 내용 검색('물리치료')에만 걸린 통합 공고는 '확인 필요' 태그를 붙입니다.
+  상세조회에서 접수 마감일·접수상태·홈페이지 링크만 받습니다. 본문·담당자 이름·전화번호·작성자는 저장하지 않습니다.
+- **네이버 카페 구인 글** — 네이버 API HUB 카페글 검색, 문서 `https://api.ncloud-docs.com/docs/naver-api-hub-search-cafearticle`.
+  2026-12-16 공식 문서 확인: `GET https://naverapihub.apigw.ntruss.com/search/v1/cafearticle`, 헤더 `X-NCP-APIGW-API-KEY-ID`·`X-NCP-APIGW-API-KEY`, 하루 25,000회.
+  검색어 4개 × 최신순 100건. 제목에 구인 단어와 물리치료 단어가 모두 있는 글만, 제목·카페 이름·링크만 저장합니다(본문 요약은 저장 안 함).
+  응답에 작성일이 없어 '처음 수집한 날'을 날짜로 씁니다.
