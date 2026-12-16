@@ -30,7 +30,7 @@ jobs:
         run: pip install requests
 
       - name: 분류 규칙 점검 (실패하면 저장하지 않음)
-        run: python -m unittest tests/test_classify.py
+        run: python -m unittest tests/test_classify.py tests/test_alio.py
 
       - name: 공고 수집
         env:
