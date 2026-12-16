@@ -420,105 +420,135 @@
       "sido": "광주",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://cnuh.recruiter.co.kr",
+      "candidateNote": "채용 시스템(병원 공고문에 안내). 잡알리오에도 게시"
     },
     {
       "name": "화순전남대학교병원",
       "sido": "전남",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://cnuh.recruiter.co.kr",
+      "candidateNote": "전남대병원 채용 시스템으로 통합 접수(공고문). 잡알리오에도 게시"
     },
     {
       "name": "빛고을전남대학교병원",
       "sido": "광주",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://cnuh.recruiter.co.kr",
+      "candidateNote": "전남대병원 채용 시스템으로 통합 접수 추정. 잡알리오에도 게시"
     },
     {
       "name": "조선대학교병원",
       "sido": "광주",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://csuh.recruiter.co.kr",
+      "candidateNote": "채용 시스템(구인 사이트 게시글의 공고 링크로 확인 — 공식 출처 재확인 필요)"
     },
     {
       "name": "광주기독병원",
       "sido": "광주",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://www.kch.or.kr",
+      "candidateNote": "홈페이지 열린공간 > 공지사항 게시판에 채용 공고 게시(목록 주소는 직접 확인 필요)"
     },
     {
       "name": "광주보훈병원",
       "sido": "광주",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "",
+      "candidateNote": "한국보훈복지의료공단 채용(병원별 홈페이지 bohun.or.kr 하위). 잡알리오에도 게시 — 주소 직접 확인 필요"
     },
     {
       "name": "호남권역재활병원",
       "sido": "광주",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "",
+      "candidateNote": "검색으로 공식 채용 게시판을 찾지 못함 — 병원에 문의 필요"
     },
     {
       "name": "국립재활원",
       "sido": "서울",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://www.nrc.go.kr",
+      "candidateNote": "홈페이지 채용 게시판 + 나라일터(gojobs.go.kr) 게시. 2026-10 공무직 물리치료사 공고 있었음"
     },
     {
       "name": "국립중앙의료원",
       "sido": "서울",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://nmc.recruiter.co.kr",
+      "candidateNote": "채용 시스템(공고문의 접수 링크). 잡알리오에도 게시"
     },
     {
       "name": "서울대학교병원",
       "sido": "서울",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://www.snuh.org/about/news/recruit/recruList.do",
+      "candidateNote": "홈페이지 채용공고 게시판(글 주소 recruView.do 확인, 목록 주소는 같은 경로로 추정). 접수는 recruit.snuh.org"
     },
     {
       "name": "세브란스병원(연세의료원)",
       "sido": "서울",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://yuhs.recruiter.co.kr",
+      "candidateNote": "연세의료원 채용 시스템(공고문 안내)"
     },
     {
       "name": "부산대학교병원",
       "sido": "부산",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://pnuh.recruiter.co.kr",
+      "candidateNote": "채용 시스템(나라일터 공고문 안내). 잡알리오에도 게시"
     },
     {
       "name": "경북대학교병원",
       "sido": "대구",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://knuh.knu.ac.kr",
+      "candidateNote": "홈페이지 채용게시판(목록 주소는 직접 확인 필요). 잡알리오에도 게시"
     },
     {
       "name": "충남대학교병원",
       "sido": "대전",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://cnuhinsa.recruiter.co.kr",
+      "candidateNote": "채용 시스템(공고문 안내). 잡알리오에도 게시"
     },
     {
       "name": "전북대학교병원",
       "sido": "전북",
       "listUrl": "",
       "parser": "generic",
-      "status": "주소 확인 필요"
+      "status": "후보 찾음 — 교수님 확인 전 (2026-12-16 검색)",
+      "candidateUrl": "https://jbuh.recruiter.co.kr",
+      "candidateNote": "채용 시스템(공고문 안내). 잡알리오에도 게시"
     }
   ],
   "hospitalsLinkOnly": {
