@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-16T09:44:30+09:00",
+ "lastRun": "2026-12-16T09:52:53+09:00",
  "sources": [
   {
    "key": "work24",
@@ -8,11 +8,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 WORK24_API_KEY 없음",
-   "checkedAt": "2026-12-16T09:44:30+09:00",
+   "checkedAt": "2026-12-16T09:52:53+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T10:44:30+09:00"
+   "nextRunAt": "2026-12-16T10:52:53+09:00"
   },
   {
    "key": "saramin",
@@ -21,11 +21,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 SARAMIN_ACCESS_KEY 없음 (사람인 오픈 API 승인 필요)",
-   "checkedAt": "2026-12-16T09:44:30+09:00",
+   "checkedAt": "2026-12-16T09:52:53+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T10:44:30+09:00"
+   "nextRunAt": "2026-12-16T10:52:53+09:00"
   },
   {
    "key": "incruit",
@@ -34,7 +34,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: config 에서 꺼 둠 (enabled=false)",
-   "checkedAt": "2026-12-16T09:44:30+09:00",
+   "checkedAt": "2026-12-16T09:52:53+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
@@ -44,14 +44,14 @@
    "key": "alio",
    "name": "잡알리오",
    "ok": false,
-   "status": "미설정",
+   "status": "실패",
    "count": 0,
-   "error": "미설정: 인증키 DATA_GO_KR_KEY 없음",
-   "checkedAt": "2026-12-16T09:44:30+09:00",
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://apis.data.go.kr/1051000/recruitment/list?serviceKey=%EA%B3%B5%EA%B3%B5%EB%8D%B0%EC%9D%B4%ED%84%B0%ED%8F%AC%ED%84%B8+%EB%A7%88%EC%9D%B4%ED%8E%98%EC%9D%B4%EC%A7%80+%E2%86%92+%ED%99%9C%EC%9A%A9%EC%8B%A0%EC%B2%AD+%ED%98%84%ED%99%A9+%E2%86%92+%ED%95",
+   "checkedAt": "2026-12-16T09:52:53+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T15:44:30+09:00"
+   "nextRunAt": "2026-12-16T15:52:53+09:00"
   },
   {
    "key": "gj_public",
@@ -59,12 +59,12 @@
    "ok": false,
    "status": "미설정",
    "count": 0,
-   "error": "미설정: 인증키 DATA_GO_KR_KEY 없음",
-   "checkedAt": "2026-12-16T09:44:30+09:00",
+   "error": "미설정: 인증키는 있음, API 명세 필요 (docs/PROMPTS_v2.md 5)",
+   "checkedAt": "2026-12-16T09:52:53+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T15:44:30+09:00"
+   "nextRunAt": "2026-12-16T15:52:53+09:00"
   },
   {
    "key": "cleaneye",
@@ -73,7 +73,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: config 에서 꺼 둠 (enabled=false)",
-   "checkedAt": "2026-12-16T09:44:30+09:00",
+   "checkedAt": "2026-12-16T09:52:53+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
@@ -86,11 +86,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: hospitalBoards 의 listUrl(공식 채용 게시판 주소) 확인 필요",
-   "checkedAt": "2026-12-16T09:44:30+09:00",
+   "checkedAt": "2026-12-16T09:52:53+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T15:44:30+09:00"
+   "nextRunAt": "2026-12-16T15:52:53+09:00"
   },
   {
    "key": "kwu_board",
@@ -99,11 +99,11 @@
    "status": "성공",
    "count": 20,
    "error": null,
-   "checkedAt": "2026-12-16T09:44:30+09:00",
+   "checkedAt": "2026-12-16T09:52:53+09:00",
    "window": "90d",
    "everyHours": 1,
-   "lastSuccessAt": "2026-12-16T09:44:30+09:00",
-   "nextRunAt": "2026-12-16T10:44:30+09:00"
+   "lastSuccessAt": "2026-12-16T09:52:53+09:00",
+   "nextRunAt": "2026-12-16T10:52:53+09:00"
   },
   {
    "key": "naver_cafe",
@@ -112,11 +112,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 없음",
-   "checkedAt": "2026-12-16T09:44:30+09:00",
+   "checkedAt": "2026-12-16T09:52:53+09:00",
    "window": "posts",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-16T10:44:30+09:00"
+   "nextRunAt": "2026-12-16T10:52:53+09:00"
   }
  ],
  "totals": {
