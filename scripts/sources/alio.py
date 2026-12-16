@@ -68,7 +68,10 @@ def _request(params: dict) -> dict:
     import requests
 
     res = requests.get(SPEC["url"], params=params, headers={"User-Agent": USER_AGENT}, timeout=30)
-    res.raise_for_status()
+    if res.status_code >= 400:
+        # 오류 글에 요청 주소(인증키 포함)를 넣지 않는다 — meta.json 은 공개 파일
+        hint = " (인증키 값이 틀렸거나 활용신청 승인 전)" if res.status_code in (401, 403) else ""
+        raise RuntimeError(f"HTTP {res.status_code}{hint}")
     try:
         data = res.json()
     except ValueError:

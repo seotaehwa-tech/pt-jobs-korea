@@ -11,11 +11,13 @@ data/jobs.json, data/posts.json, data/history/YYYY-MM.json, data/meta.json 을 �
 from __future__ import annotations
 
 import argparse
+import os
 import difflib
 import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote, quote_plus
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -98,6 +100,18 @@ def fill_region(jobs: list[dict], posts: list[dict], cfg: dict) -> int:
             n += bool(r["sido"])
         r["regionGroup"] = region_group(r.get("sido"), cfg)
     return n
+
+
+_SECRET_PARAM = re.compile(r"((?:service_?key|api_?key|access[-_]?key|client_?secret|key|token)=)[^&\s)]+", re.I)
+
+
+def redact(text: str) -> str:
+    """오류 글 속 주소의 인증키 값을 *** 로 가림 (meta.json 은 누구나 볼 수 있는 공개 파일)."""
+    for name in ("DATA_GO_KR_KEY", "WORK24_API_KEY", "SARAMIN_ACCESS_KEY", "NAVER_CLIENT_SECRET", "NAVER_CLIENT_ID"):
+        v = os.environ.get(name, "").strip()
+        if len(v) >= 4:
+            text = text.replace(v, "***").replace(quote_plus(v), "***").replace(quote(v, safe=""), "***")
+    return _SECRET_PARAM.sub(r"\1***", text)
 
 
 def _parse_ts(text):
@@ -206,7 +220,7 @@ def main(argv=None) -> int:
         except NotConfigured as e:
             st.update(status="미설정", error=str(e))
         except Exception as e:  # 한 출처가 실패해도 계속
-            st["error"] = f"{type(e).__name__}: {e}"[:300]
+            st["error"] = redact(f"{type(e).__name__}: {e}")[:300]
             # 일시적 실패로 공고가 사라지지 않게, 이 출처의 직전 결과를 그대로 유지
             jobs += prev_j
             posts += prev_p

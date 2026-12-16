@@ -56,5 +56,22 @@ class AlioTest(unittest.TestCase):
                 alio.fetch(CFG)
 
 
+class RedactTest(unittest.TestCase):
+    def test_redact(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import collect
+        with mock.patch.dict(os.environ, {"DATA_GO_KR_KEY": "abc+def/123=="}):
+            msg = collect.redact("403 for url: https://x/list?serviceKey=abc%2Bdef%2F123%3D%3D&pageNo=1 raw abc+def/123==")
+        self.assertNotIn("abc", msg)
+        self.assertIn("serviceKey=***", msg)
+
+    def test_http_error_has_no_url(self):
+        fake = mock.Mock(status_code=403, text="SERVICE_KEY_IS_NOT_REGISTERED_ERROR")
+        with mock.patch("requests.get", return_value=fake):
+            with self.assertRaises(RuntimeError) as cm:
+                alio._request({"serviceKey": "SECRET123", "pageNo": 1})
+        self.assertNotIn("SECRET123", str(cm.exception))
+
+
 if __name__ == "__main__":
     unittest.main()
