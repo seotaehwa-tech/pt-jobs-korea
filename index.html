@@ -161,6 +161,7 @@
   table.list { min-width: 640px; }
   table.list.all { min-width: 1060px; }
   table.list td { font-size: 13.5px; }
+  td.tt { min-width: 190px; max-width: 340px; }
   .tt a { color: var(--text); text-decoration: none; font-weight: 650; }
   .tt a:hover { text-decoration: underline; color: var(--accent); }
   .tt .corp { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
@@ -528,9 +529,9 @@
     const gen = pool.filter(r => r.orgType === "3차·종합병원급" || r.orgType === "공공기관");
     const kwu = pool.filter(r => r.source === KWU);
     $("n4").textContent = univ.length + "건"; $("n5").textContent = gen.length + "건"; $("n6").textContent = kwu.length + "건";
-    listTable("tUniv", univ, ["st", "rg", "tt", "src", "reg", "dl"], "최근 90일 대학병원 공고가 없습니다.");
-    listTable("tGen", gen, ["st", "rg", "tp", "tt", "src", "reg", "dl"], "최근 90일 종합병원·공공기관 공고가 없습니다.");
-    listTable("tKwu", kwu, ["st", "rg", "tp", "tt", "reg", "dl"], "최근 90일 학과 취업공지가 없습니다.");
+    listTable("tUniv", univ, ["st", "tt", "rg", "reg", "dl", "src"], "최근 90일 대학병원 공고가 없습니다.");
+    listTable("tGen", gen, ["st", "tt", "rg", "tp", "reg", "dl", "src"], "최근 90일 종합병원·공공기관 공고가 없습니다.");
+    listTable("tKwu", kwu, ["st", "tt", "rg", "tp", "reg", "dl"], "최근 90일 학과 취업공지가 없습니다.");
     const k = S.cfg.sources && S.cfg.sources.kwu_board, u = k && safeUrl(k.url);
     $("kwuLink").hidden = !u; if (u) $("kwuLink").href = u;
   }
@@ -578,9 +579,9 @@
     $("resultCount").textContent = rows.length.toLocaleString();
     $("n7").textContent = `${S.jobs.length}건 중 ${rows.length}건`;
     const arrow = S.f.sort === "payDesc" ? "↓" : S.f.sort === "payAsc" ? "↑" : "↕";
-    const head = `<thead><tr><th>지역</th><th>유형</th><th>병원 세부</th><th>분야</th><th>기관·공고</th><th>경력</th><th>고용</th><th><button class="sortbtn" id="paySort" type="button" aria-label="급여로 정렬">급여 ${arrow}</button></th><th>마감</th><th>출처</th></tr></thead>`;
+    const head = `<thead><tr><th>기관·공고</th><th>지역</th><th>유형</th><th>병원 세부</th><th>분야</th><th>경력</th><th>고용</th><th><button class="sortbtn" id="paySort" type="button" aria-label="급여로 정렬">급여 ${arrow}</button></th><th>마감</th><th>출처</th></tr></thead>`;
     const show = rows.slice(0, S.shown);
-    const body = show.length ? show.map(r => `<tr${isOpen(r) ? "" : ' class="dim"'}><td class="nw">${region(r)}</td><td>${typeCell(r)}</td><td class="nw">${esc(r.hospitalSub || "–")}</td><td class="nw">${esc(r.field || "–")}</td>${titleCell(r)}<td class="nw">${esc(r.career === "신입가능" ? "신입 가능" : r.career || "–")}</td><td class="nw">${esc(r.employType || "–")}</td><td>${payHtml(r)}</td><td class="nw">${isOpen(r) ? dl(r) : `<span class="pill end">마감</span>`}</td><td class="nw dim">${esc(r.source)}</td></tr>`).join("")
+    const body = show.length ? show.map(r => `<tr${isOpen(r) ? "" : ' class="dim"'}>${titleCell(r)}<td class="nw">${region(r)}</td><td>${typeCell(r)}</td><td class="nw">${esc(r.hospitalSub || "–")}</td><td class="nw">${esc(r.field || "–")}</td><td class="nw">${esc(r.career === "신입가능" ? "신입 가능" : r.career || "–")}</td><td class="nw">${esc(r.employType || "–")}</td><td>${payHtml(r)}</td><td class="nw">${isOpen(r) ? dl(r) : `<span class="pill end">마감</span>`}</td><td class="nw dim">${esc(r.source)}</td></tr>`).join("")
       : `<tr><td colspan="10" class="empty">${S.jobs.length ? "조건에 맞는 공고가 없습니다. 필터를 줄여 보세요." : "아직 수집된 공고가 없습니다."}</td></tr>`;
     $("tAll").innerHTML = head + `<tbody>${body}</tbody>`;
     const more = $("allMore");
