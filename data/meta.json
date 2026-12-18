@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-19T03:54:17+09:00",
+ "lastRun": "2026-12-19T04:49:52+09:00",
  "sources": [
   {
    "key": "work24",
@@ -8,11 +8,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 WORK24_API_KEY 없음",
-   "checkedAt": "2026-12-19T03:54:17+09:00",
+   "checkedAt": "2026-12-19T04:49:52+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-19T04:54:17+09:00"
+   "nextRunAt": "2026-12-19T05:49:52+09:00"
   },
   {
    "key": "saramin",
@@ -21,11 +21,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 SARAMIN_ACCESS_KEY 없음 (사람인 오픈 API 승인 필요)",
-   "checkedAt": "2026-12-19T03:54:17+09:00",
+   "checkedAt": "2026-12-19T04:49:52+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-19T04:54:17+09:00"
+   "nextRunAt": "2026-12-19T05:49:52+09:00"
   },
   {
    "key": "incruit",
@@ -34,7 +34,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: config 에서 꺼 둠 (enabled=false)",
-   "checkedAt": "2026-12-19T03:54:17+09:00",
+   "checkedAt": "2026-12-19T04:49:52+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
@@ -47,11 +47,11 @@
    "status": "실패",
    "count": 0,
    "error": "RuntimeError: HTTP 403 (등록된 값에 한글·띄어쓰기가 있음 — 영문·숫자로 된 인증키 값만 넣어야 함)",
-   "checkedAt": "2026-12-19T03:54:17+09:00",
+   "checkedAt": "2026-12-19T04:49:52+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-19T09:54:17+09:00"
+   "nextRunAt": "2026-12-19T10:49:52+09:00"
   },
   {
    "key": "gj_public",
@@ -60,11 +60,11 @@
    "status": "실패",
    "count": 0,
    "error": "RuntimeError: HTTP 403 (등록된 값에 한글·띄어쓰기가 있음 — 영문·숫자로 된 인증키 값만 넣어야 함)",
-   "checkedAt": "2026-12-19T03:54:17+09:00",
+   "checkedAt": "2026-12-19T04:49:52+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-19T09:54:17+09:00"
+   "nextRunAt": "2026-12-19T10:49:52+09:00"
   },
   {
    "key": "cleaneye",
@@ -73,7 +73,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: config 에서 꺼 둠 (enabled=false)",
-   "checkedAt": "2026-12-19T03:54:17+09:00",
+   "checkedAt": "2026-12-19T04:49:52+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
@@ -86,11 +86,11 @@
    "status": "실패",
    "count": 0,
    "error": "RuntimeError: 모든 병원 실패 (1곳): 서울대학교병원: ConnectTimeout: HTTPSConnectionPool(host='www.snuh.org', port=443): Max retries exceeded with url: /about/news/recruit/recruList.do (Caused by ConnectT (직전 결과 4건 유지)",
-   "checkedAt": "2026-12-19T03:54:17+09:00",
+   "checkedAt": "2026-12-19T04:49:52+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": "2026-12-18T13:53:58+09:00",
-   "nextRunAt": "2026-12-19T09:54:17+09:00"
+   "nextRunAt": "2026-12-19T10:49:52+09:00"
   },
   {
    "key": "kwu_board",
@@ -99,11 +99,11 @@
    "status": "성공",
    "count": 20,
    "error": null,
-   "checkedAt": "2026-12-19T03:54:17+09:00",
+   "checkedAt": "2026-12-19T04:49:52+09:00",
    "window": "90d",
    "everyHours": 1,
-   "lastSuccessAt": "2026-12-19T03:54:17+09:00",
-   "nextRunAt": "2026-12-19T04:54:17+09:00"
+   "lastSuccessAt": "2026-12-19T04:49:52+09:00",
+   "nextRunAt": "2026-12-19T05:49:52+09:00"
   },
   {
    "key": "naver_cafe",
@@ -112,11 +112,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 없음",
-   "checkedAt": "2026-12-19T03:54:17+09:00",
+   "checkedAt": "2026-12-19T04:49:52+09:00",
    "window": "posts",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-19T04:54:17+09:00"
+   "nextRunAt": "2026-12-19T05:49:52+09:00"
   }
  ],
  "totals": {
