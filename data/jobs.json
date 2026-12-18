@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T12:53:12+09:00",
+ "updated": "2026-12-18T13:53:58+09:00",
  "rows": [
   {
    "id": "kwu-5e1268b4d1e4",
@@ -202,7 +202,7 @@
    ],
    "reg": "2026-12-04",
    "deadline": "2026-12-18",
-   "status": "모집중",
+   "status": "마감",
    "window": "90d",
    "firstSeen": "2026-12-16T10:26:21+09:00",
    "url": "https://www.snuh.org/about/news/recruit/recruView.do?recruit_id=26153"
