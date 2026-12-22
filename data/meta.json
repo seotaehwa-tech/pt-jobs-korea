@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-22T17:17:13+09:00",
+ "lastRun": "2026-12-22T18:02:20+09:00",
  "sources": [
   {
    "key": "work24",
@@ -8,11 +8,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 WORK24_API_KEY 없음",
-   "checkedAt": "2026-12-22T17:17:13+09:00",
+   "checkedAt": "2026-12-22T18:02:20+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-22T18:17:13+09:00"
+   "nextRunAt": "2026-12-22T19:02:20+09:00"
   },
   {
    "key": "saramin",
@@ -21,11 +21,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 SARAMIN_ACCESS_KEY 없음 (사람인 오픈 API 승인 필요)",
-   "checkedAt": "2026-12-22T17:17:13+09:00",
+   "checkedAt": "2026-12-22T18:02:20+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-22T18:17:13+09:00"
+   "nextRunAt": "2026-12-22T19:02:20+09:00"
   },
   {
    "key": "incruit",
@@ -34,7 +34,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: config 에서 꺼 둠 (enabled=false)",
-   "checkedAt": "2026-12-22T17:17:13+09:00",
+   "checkedAt": "2026-12-22T18:02:20+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
@@ -47,11 +47,11 @@
    "status": "실패",
    "count": 0,
    "error": "ConnectTimeout: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /1051000/recruitment/list?serviceKey=***&resultType=json&numOfRows=100&pbancBgngYmd=2026-09-23&pbancEndYmd=2026-12-22&pageNo=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr',",
-   "checkedAt": "2026-12-22T17:17:13+09:00",
+   "checkedAt": "2026-12-22T18:02:20+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-22T23:17:13+09:00"
+   "nextRunAt": "2026-12-23T00:02:20+09:00"
   },
   {
    "key": "gj_public",
@@ -60,11 +60,11 @@
    "status": "실패",
    "count": 0,
    "error": "ConnectTimeout: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /6460000/jnGovjobInfo/getGovjobList?serviceKey=***&startPage=1&pageSize=100&jobTitle=%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C%EC%82%AC (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.",
-   "checkedAt": "2026-12-22T17:17:13+09:00",
+   "checkedAt": "2026-12-22T18:02:20+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-22T23:17:13+09:00"
+   "nextRunAt": "2026-12-23T00:02:20+09:00"
   },
   {
    "key": "cleaneye",
@@ -73,7 +73,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: config 에서 꺼 둠 (enabled=false)",
-   "checkedAt": "2026-12-22T17:17:13+09:00",
+   "checkedAt": "2026-12-22T18:02:20+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
@@ -99,11 +99,11 @@
    "status": "성공",
    "count": 20,
    "error": null,
-   "checkedAt": "2026-12-22T17:17:13+09:00",
+   "checkedAt": "2026-12-22T18:02:20+09:00",
    "window": "90d",
    "everyHours": 1,
-   "lastSuccessAt": "2026-12-22T17:17:13+09:00",
-   "nextRunAt": "2026-12-22T18:17:13+09:00"
+   "lastSuccessAt": "2026-12-22T18:02:20+09:00",
+   "nextRunAt": "2026-12-22T19:02:20+09:00"
   },
   {
    "key": "naver_cafe",
@@ -112,11 +112,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 없음",
-   "checkedAt": "2026-12-22T17:17:13+09:00",
+   "checkedAt": "2026-12-22T18:02:20+09:00",
    "window": "posts",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-22T18:17:13+09:00"
+   "nextRunAt": "2026-12-22T19:02:20+09:00"
   }
  ],
  "totals": {
