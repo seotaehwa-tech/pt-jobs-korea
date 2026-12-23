@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-24T07:47:24+09:00",
+ "lastRun": "2026-12-24T08:44:48+09:00",
  "sources": [
   {
    "key": "work24",
@@ -8,11 +8,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 WORK24_API_KEY 없음",
-   "checkedAt": "2026-12-24T07:47:24+09:00",
+   "checkedAt": "2026-12-24T08:44:48+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-24T08:47:24+09:00"
+   "nextRunAt": "2026-12-24T09:44:48+09:00"
   },
   {
    "key": "saramin",
@@ -21,11 +21,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: 인증키 SARAMIN_ACCESS_KEY 없음 (사람인 오픈 API 승인 필요)",
-   "checkedAt": "2026-12-24T07:47:24+09:00",
+   "checkedAt": "2026-12-24T08:44:48+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-24T08:47:24+09:00"
+   "nextRunAt": "2026-12-24T09:44:48+09:00"
   },
   {
    "key": "incruit",
@@ -34,7 +34,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: config 에서 꺼 둠 (enabled=false)",
-   "checkedAt": "2026-12-24T07:47:24+09:00",
+   "checkedAt": "2026-12-24T08:44:48+09:00",
    "window": "current",
    "everyHours": 1,
    "lastSuccessAt": null,
@@ -47,11 +47,11 @@
    "status": "실패",
    "count": 0,
    "error": "RuntimeError: HTTP 403 (등록된 값에 한글·띄어쓰기가 있음 — 영문·숫자로 된 인증키 값만 넣어야 함)",
-   "checkedAt": "2026-12-24T07:47:24+09:00",
+   "checkedAt": "2026-12-24T08:44:48+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-24T13:47:24+09:00"
+   "nextRunAt": "2026-12-24T14:44:48+09:00"
   },
   {
    "key": "gj_public",
@@ -60,11 +60,11 @@
    "status": "실패",
    "count": 0,
    "error": "RuntimeError: HTTP 403 (등록된 값에 한글·띄어쓰기가 있음 — 영문·숫자로 된 인증키 값만 넣어야 함)",
-   "checkedAt": "2026-12-24T07:47:24+09:00",
+   "checkedAt": "2026-12-24T08:44:48+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-24T13:47:24+09:00"
+   "nextRunAt": "2026-12-24T14:44:48+09:00"
   },
   {
    "key": "cleaneye",
@@ -73,7 +73,7 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: config 에서 꺼 둠 (enabled=false)",
-   "checkedAt": "2026-12-24T07:47:24+09:00",
+   "checkedAt": "2026-12-24T08:44:48+09:00",
    "window": "90d",
    "everyHours": 6,
    "lastSuccessAt": null,
@@ -84,7 +84,7 @@
    "name": "병원 채용 사이트",
    "ok": true,
    "status": "성공",
-   "count": 6,
+   "count": 4,
    "error": null,
    "checkedAt": "2026-12-24T07:47:24+09:00",
    "window": "90d",
@@ -99,11 +99,11 @@
    "status": "성공",
    "count": 20,
    "error": null,
-   "checkedAt": "2026-12-24T07:47:24+09:00",
+   "checkedAt": "2026-12-24T08:44:48+09:00",
    "window": "90d",
    "everyHours": 1,
-   "lastSuccessAt": "2026-12-24T07:47:24+09:00",
-   "nextRunAt": "2026-12-24T08:47:24+09:00"
+   "lastSuccessAt": "2026-12-24T08:44:48+09:00",
+   "nextRunAt": "2026-12-24T09:44:48+09:00"
   },
   {
    "key": "naver_cafe",
@@ -112,11 +112,11 @@
    "status": "미설정",
    "count": 0,
    "error": "미설정: NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 없음",
-   "checkedAt": "2026-12-24T07:47:24+09:00",
+   "checkedAt": "2026-12-24T08:44:48+09:00",
    "window": "posts",
    "everyHours": 1,
    "lastSuccessAt": null,
-   "nextRunAt": "2026-12-24T08:47:24+09:00"
+   "nextRunAt": "2026-12-24T09:44:48+09:00"
   }
  ],
  "totals": {
@@ -126,7 +126,6 @@
   "kwu": 20
  },
  "notes": [
-  "지역 미상 3건 (주소가 없고 config orgRegions 사전에도 없는 기관)",
-  "마감·90일 지난 공고 2건은 history 에만 보관"
+  "지역 미상 3건 (주소가 없고 config orgRegions 사전에도 없는 기관)"
  ]
 }
